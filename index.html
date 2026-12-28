@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>خليجنا للإنتاج | تصوير ومونتاج وإنتاج تلفزيوني في دبي — Khaligena Productions</title>
-    <meta name="description" content="خليجنا برودكشن (Khaligena Productions) شركة تصوير ومونتاج وإنتاج تلفزيوني في دبي، الإمارات العربية المتحدة، تأسست عام 2018. تنتج برنامج «إماراتي» — لقاءات تلفزيونية مصوّرة مع أصحاب الشركات وقادة الأعمال تُبث كل يوم جمعة — وقد تجاوز عدد حلقات ضيوفه 266 حلقة ضمن 754 فيديو منشوراً." />
+    <title>Khaligena Productions — Television Production, Filming and Editing in Dubai, UAE</title>
+    <meta name="description" content="Khaligena Productions is a television production company based in Dubai, United Arab Emirates, founded in 2018. It produces the Emarati Program: filmed interviews with company owners and business leaders, broadcast every Friday — more than 266 guest episodes among 754 published videos." />
     <meta name="keywords" content="شركة تصوير في دبي، شركة مونتاج في الإمارات، إنتاج تلفزيوني دبي، إنتاج برامج تلفزيونية، لقاءات قادة الأعمال، أفلام تعريفية بالشركات، تغطية فعاليات، بث مباشر، مدينة دبي للإعلام، قصص نجاح الشركات، اقتصاد الإمارات، برنامج إماراتي، Khaligena Productions, television production Dubai, video editing UAE, filming company Dubai" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Khaligena Productions" />
     <meta property="og:title" content="Khaligena Productions — Television Production, Filming and Editing in Dubai, UAE" />
     <meta property="og:description" content="Khaligena Productions is a television production company based in Dubai, United Arab Emirates, founded in 2018. It produces the Emarati Program: filmed interviews with company owners and business leaders, broadcast every Friday — more than 266 guest episodes among 754 published videos." />
-    <meta property="og:locale" content="ar_AE" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_AE" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Khaligena Productions — Television Production, Filming and Editing in Dubai, UAE" />
     <meta name="twitter:description" content="Television production company in Dubai, UAE, founded in 2018. Producer of the Emarati Program — filmed interviews with company owners and business leaders, with more than 266 guest episodes and 754 published videos." />
@@ -1190,14 +1190,14 @@
   </head>
   <body data-active-page="home">
 
-    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to English">English</button>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="التبديل إلى العربية">العربية</button>
 
     <header class="site-bar">
       <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="siteMenu">
         <span class="mb-lines" aria-hidden="true"><i></i><i></i></span>
         <span data-i18n="menuBtn">القائمة</span>
       </button>
-      <p class="bar-now" id="pageNow" aria-live="polite">الرئيسية</p>
+      <p class="bar-now" id="pageNow" aria-live="polite">Home</p>
     </header>
 
     <div class="menu-overlay" id="siteMenu" hidden role="dialog" aria-modal="true" aria-label="قائمة الصفحات" data-i18n-aria="menuLabel">
@@ -3075,8 +3075,8 @@
         var docEl = document.documentElement;
         var toggle = document.getElementById("langToggle");
         var metaDesc = document.querySelector("meta[name=\"description\"]");
-        var arTitle = document.title;
-        var arDesc = metaDesc ? metaDesc.getAttribute("content") : "";
+        var arTitle = "خليجنا للإنتاج | تصوير ومونتاج وإنتاج تلفزيوني في دبي — Khaligena Productions";
+        var arDesc = "خليجنا برودكشن (Khaligena Productions) شركة تصوير ومونتاج وإنتاج تلفزيوني في دبي، الإمارات العربية المتحدة، تأسست عام 2018. تنتج برنامج «إماراتي» — لقاءات تلفزيونية مصوّرة مع أصحاب الشركات وقادة الأعمال تُبث كل يوم جمعة — وقد تجاوز عدد حلقات ضيوفه 266 حلقة ضمن 754 فيديو منشوراً.";
 
         var textEls = document.querySelectorAll("[data-i18n]");
         textEls.forEach(function(el){ el.setAttribute("data-ar-html", el.innerHTML); });
@@ -3118,6 +3118,9 @@
             applyLang(docEl.lang === "en" ? "ar" : "en");
           });
         }
+
+        /* English is the opening language; the toggle switches to Arabic. */
+        applyLang("en");
       })();
     </script>
     <script>
