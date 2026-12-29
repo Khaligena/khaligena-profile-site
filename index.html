@@ -1393,6 +1393,187 @@
         .story-photo-band{ max-height:none; }
         .craft-grid{ grid-template-columns:1fr; }
       }
+
+      /* ============================================================
+         DESKTOP LAYOUT OVERHAUL — PREVIEW 2026-12-29 (additions only)
+         Everything below lives inside min-width:1025px / 1280px media
+         blocks. No existing rule above is modified or removed, and
+         below 1025px the page renders exactly as before. The Emarati
+         section (#scene3) and the global footer are not referenced.
+         ============================================================ */
+      @media (min-width:1025px){
+
+        /* — 1 · Horizontal desktop bar —
+           The menu button retires at desktop widths; the bar carries
+           a full horizontal nav (brand + six pages + CTA) while the
+           fixed language toggle keeps its reserved end slot. The
+           current-page readout stays available to assistive tech. */
+        .menu-btn{ display:none; }
+        .bar-now{
+          position:absolute; width:1px; height:1px; margin:-1px;
+          overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+        }
+        .desk-nav{
+          display:flex; align-items:center; gap:1rem;
+          flex:1 1 auto; min-width:0; pointer-events:auto;
+        }
+        .desk-brand{
+          font-family:"Newsreader", Georgia, serif;
+          font-size:.8rem; color:var(--ivory-faint); white-space:nowrap;
+        }
+        .desk-links{
+          display:flex; align-items:center; gap:.2rem;
+          margin-inline-start:auto; min-width:0;
+        }
+        .desk-links button{
+          background:none; border:0; cursor:pointer; font-family:inherit;
+          color:var(--ivory-dim); font-size:.86rem; font-weight:500;
+          padding:.45rem .42rem; white-space:nowrap;
+          transition:color .3s ease;
+        }
+        .desk-links button:hover{ color:var(--amber); }
+        body[data-active-page="home"] .desk-links button[data-goto="home"],
+        body[data-active-page="about"] .desk-links button[data-goto="about"],
+        body[data-active-page="services"] .desk-links button[data-goto="services"],
+        body[data-active-page="emarati"] .desk-links button[data-goto="emarati"],
+        body[data-active-page="projects"] .desk-links button[data-goto="projects"],
+        body[data-active-page="contact"] .desk-links button[data-goto="contact"]{
+          color:var(--amber);
+        }
+        .desk-nav .mo-cta{
+          flex:none; white-space:nowrap;
+          min-height:2.75rem; padding:.5rem 1rem; font-size:.9rem;
+          display:inline-flex; align-items:center;
+        }
+
+        /* — 2 · Main container: 1360px —
+           Content containers widen from 46rem to 1360px, centred by
+           their existing auto margins. #scene3 (Emarati) excluded. */
+        .page:not(#scene3) .kw-block,
+        .page:not(#scene3) .scene-body,
+        #scene2 .story-strip,
+        #scene4 .sectors-wide{
+          max-width:1360px;
+        }
+
+        /* — 3 · Split-screen hero (home) —
+           .lens-stage and .kw-block dissolve (display:contents) so
+           their children lay out directly on the #scene1 grid:
+           title, intro, pillars and CTAs in the start column, the
+           lens frame opposite, inside the first 100svh; the wave,
+           the four specialty cards and the next-page row run full
+           width beneath. On short screens the grid simply grows —
+           nothing is clipped. The page backdrop (body::before)
+           already bleeds across the full viewport behind the
+           contained hero. */
+        #scene1.page.is-active{
+          display:grid;
+          grid-template-columns:minmax(0, 1.08fr) minmax(0, .92fr);
+          grid-template-rows:auto auto auto 1fr auto auto auto auto;
+          column-gap:3.5rem;
+          max-width:1360px; margin-inline:auto;
+          /* Fold tuning (Isaac, 2026-12-29): top padding eased
+             7.4rem → 6.4rem so the four specialty cards clear the
+             fold at 1440×900; the 1fr spacer row absorbs the
+             difference at taller viewports, nothing clips. */
+          padding:6.4rem 2rem 0;
+          min-height:100svh;
+          align-content:start;
+        }
+        #scene1 .lens-stage,
+        #scene1 .kw-block{ display:contents; }
+        #scene1 .lens-stage::before{ content:none; }
+        #scene1 .kw-block.reveal{ opacity:1; transform:none; filter:none; }
+        #scene1 .cover-copy{
+          position:static; grid-column:1; grid-row:1; align-self:start;
+          text-align:start; padding:0;
+        }
+        #scene1 .cover-name{ font-size:clamp(2.4rem, 6vw, 4.2rem); }
+        #scene1 .cover-latin{ margin-top:.55rem; }
+        #scene1 .cover-line{ justify-content:flex-start; margin-inline:0; margin-top:.85rem; max-width:none; }
+        #scene1 .kw-h{ grid-column:1; grid-row:2; font-size:clamp(1.45rem, 3.6vw, 1.95rem); line-height:1.45; }
+        #scene1 .kw-p{ grid-column:1; grid-row:3; font-size:clamp(1rem, 2.2vw, 1.1rem); line-height:1.95; }
+        #scene1 .pillars{ grid-column:1; grid-row:4; align-self:end; margin:1.1rem 0 .2rem; }
+        #scene1 .pillar{ padding:.8rem 1.1rem; }
+        #scene1 .cta-row{ grid-column:1; grid-row:5; }
+        #scene1 .lens-photo{
+          position:relative; inset:auto;
+          grid-column:2; grid-row:1 / 6;
+          width:100%; height:100%;
+          background-image:url("assets/lens.webp"), radial-gradient(95% 75% at 51% 42%, var(--navy850-a85) 0%, var(--navy900-a50) 46%, transparent 82%);
+          background-size:124vmin auto, 100% 100%;
+          background-position:center 38%, center;
+          background-repeat:no-repeat;
+        }
+        #scene1 .lens-shade{
+          position:relative; inset:auto;
+          grid-column:2; grid-row:1 / 6;
+        }
+        #scene1 .scene-wave{
+          position:relative; left:auto; right:auto; bottom:auto;
+          grid-column:1 / -1; grid-row:6;
+        }
+        #scene1 .spec-grid{ grid-column:1 / -1; grid-row:7; grid-template-columns:repeat(2, 1fr); }
+        #scene1 .page-next{ grid-column:1 / -1; grid-row:8; }
+        #scene1 .scroll-cue{ top:calc(100svh - 6.5rem); bottom:auto; inset-inline-start:auto; inset-inline-end:2rem; }
+
+        /* — 4a · About: two columns inside the story body —
+           The intro paragraphs and the facts list take the start
+           column; the three field cards take the other. Both
+           columns ride the existing credits roll, which remains
+           the section's scroll mechanism. */
+        #scene2 .story-body{
+          display:grid;
+          grid-template-columns:minmax(0, 1.25fr) minmax(0, .85fr);
+          column-gap:3rem; align-items:start;
+        }
+        #scene2 .story-body > p,
+        #scene2 .story-body > .facts{ grid-column:1; }
+        #scene2 .story-body > .fields{ grid-column:2; grid-row:1 / span 3; margin-top:0; }
+        #scene2 .fields .spec-grid{ grid-template-columns:1fr; }
+
+        /* — 4b · Services: sticky title column —
+           The section title stays pinned in the start column while
+           the service cards roll in the ticker beside it. */
+        #scene5 .scene-body{
+          display:grid;
+          grid-template-columns:minmax(300px, 430px) minmax(0, 1fr);
+          column-gap:3rem; align-items:start;
+        }
+        #scene5 .scene-title{
+          position:sticky; top:7rem;
+          /* Title tuning (Isaac, 2026-12-29): steadier size so the
+             long title runs horizontally in the wider column
+             instead of stacking one word per line. */
+          font-size:clamp(1.8rem, 2.4vw, 2.3rem);
+        }
+        #scene5 .ticker-strip{ min-width:0; }
+      }
+
+      @media (min-width:1280px){
+        /* Wide screens: a roomier nav, and the four specialty
+           cards in a single row of four. */
+        .desk-brand{ font-size:.9rem; }
+        .desk-links{ gap:.5rem; }
+        .desk-links button{ font-size:1rem; padding:.5rem .8rem; }
+        .desk-nav .mo-cta{ font-size:.95rem; padding:.55rem 1.25rem; }
+        #scene1 .spec-grid{ grid-template-columns:repeat(4, 1fr); }
+      }
+
+      @media (min-width:1025px) and (max-height:959px){
+        /* Short desktop viewports (Isaac, 2026-12-29): the 1rem
+           padding ease alone left the specialty row 48px below
+           the fold at 1440×900, so the hero's vertical rhythm
+           tightens here as well — margins of the overhaul's own
+           hero rows only. Tall viewports (≥960px) keep the
+           approved spacing exactly as built. */
+        #scene1.page.is-active{ padding-top:5.6rem; }
+        #scene1 .kw-h{ margin-bottom:.3rem; }
+        #scene1 .kw-p{ margin-bottom:.45rem; }
+        #scene1 .pillars{ margin-top:.45rem; }
+        #scene1 .cta-row{ margin-top:.9rem; }
+        #scene1 .spec-grid{ margin-top:.7rem; }
+      }
 </style>
   </head>
   <body data-active-page="home">
@@ -1405,6 +1586,18 @@
         <span data-i18n="menuBtn">القائمة</span>
       </button>
       <p class="bar-now" id="pageNow" aria-live="polite">Home</p>
+      <nav class="desk-nav" hidden aria-label="صفحات الموقع" data-i18n-aria="menuNavLabel">
+        <span class="desk-brand" lang="en">KHALIGENA&nbsp;PRODUCTIONS</span>
+        <div class="desk-links">
+          <button type="button" data-goto="home" data-i18n="navHome">الرئيسية</button>
+          <button type="button" data-goto="about" data-i18n="navAbout">من نحن</button>
+          <button type="button" data-goto="services" data-i18n="navServices">خدماتنا</button>
+          <button type="button" data-goto="emarati" data-i18n="navEmarati">إماراتي</button>
+          <button type="button" data-goto="projects" data-i18n="navProjects">مشاريعنا</button>
+          <button type="button" data-goto="contact" data-i18n="navContact">خلف الكواليس والتواصل</button>
+        </div>
+        <button class="mo-cta desk-cta" type="button" data-goto="contact" data-i18n="startProject">ابدأ مشروعك</button>
+      </nav>
     </header>
 
     <div class="menu-overlay" id="siteMenu" hidden role="dialog" aria-modal="true" aria-label="قائمة الصفحات" data-i18n-aria="menuLabel">
@@ -2952,6 +3145,80 @@
         menuLinks.forEach(function(b){
           b.classList.toggle("on", b.getAttribute("data-goto") === current);
         });
+      })();
+    </script>
+    <script>
+      /* ============================================================
+         DESKTOP LENS POINTER BINDING — additive, 2026-12-29
+         The original lens script above reads .lens-stage, which is
+         display:contents at ≥1025px and reports a zero-size box, so
+         its pointer parallax rests inert on desktop. This block
+         restores the pointer-follow on desktop only, by panning the
+         lens image and its mask window together inside #lensPhoto —
+         paint-only properties the original script never writes (it
+         owns transform), so the two never fight, and the oversized
+         124vmin layer means the pan never exposes an edge. Gated on
+         (min-width:1025px) and (prefers-reduced-motion:
+         no-preference); below 1025px, or with reduced motion, it
+         attaches nothing and clears its inline styles on exit, so
+         behaviour there stays exactly as before.
+         ============================================================ */
+      (function(){
+        var lens = document.getElementById("lensPhoto");
+        var hero = document.getElementById("scene1");
+        if (!lens || !hero || !window.matchMedia) return;
+        var mqDesk = window.matchMedia("(min-width: 1025px)");
+        var mqMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+        var tx = 0, ty = 0, cx = 0, cy = 0, rafOn = false, bound = false;
+        function render(){
+          cx += (tx - cx) * 0.085;
+          cy += (ty - cy) * 0.085;
+          var pos = "calc(50% + " + cx.toFixed(1) + "px) calc(38% + " + cy.toFixed(1) + "px)";
+          lens.style.backgroundPosition = pos + ", center";
+          lens.style.maskPosition = pos;
+          lens.style.setProperty("-webkit-mask-position", pos);
+          if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1){
+            window.requestAnimationFrame(render);
+          } else {
+            rafOn = false;
+          }
+        }
+        function ask(){
+          if (!rafOn){ rafOn = true; window.requestAnimationFrame(render); }
+        }
+        function onMove(e){
+          var r = hero.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          tx = ((e.clientX - r.left) / r.width - 0.5) * 30;
+          ty = ((e.clientY - r.top) / r.height - 0.5) * 20;
+          ask();
+        }
+        function onLeave(){ tx = 0; ty = 0; ask(); }
+        function enable(){
+          if (bound || !mqDesk.matches || !mqMotion.matches) return;
+          bound = true;
+          hero.addEventListener("pointermove", onMove, { passive: true });
+          hero.addEventListener("pointerleave", onLeave);
+        }
+        function disable(){
+          if (!bound) return;
+          bound = false;
+          hero.removeEventListener("pointermove", onMove);
+          hero.removeEventListener("pointerleave", onLeave);
+          tx = 0; ty = 0; cx = 0; cy = 0;
+          lens.style.backgroundPosition = "";
+          lens.style.maskPosition = "";
+          lens.style.setProperty("-webkit-mask-position", "");
+        }
+        function sync(){
+          if (mqDesk.matches && mqMotion.matches) enable();
+          else disable();
+        }
+        if (mqDesk.addEventListener){
+          mqDesk.addEventListener("change", sync);
+          mqMotion.addEventListener("change", sync);
+        }
+        sync();
       })();
     </script>
   </body>
