@@ -1268,6 +1268,41 @@
       /* Palette-sourced surfaces now live in the base rules themselves
          (.tv, .tv-screen, .cta-row a.primary, .mo-cta:hover) — no layered
          overrides remain for them. */
+      /* Home development preview (2026-12-29): credibility pillars, editorial
+         specialisation cards and hero CTAs — same palette and hairlines as
+         the existing kw/fact families, no new colours. */
+      .pillars{
+        display:flex; flex-wrap:wrap; gap:0; margin:1.6rem 0 .4rem;
+        border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);
+      }
+      .pillar{
+        flex:1 1 10rem; display:flex; flex-direction:column; gap:.25rem;
+        padding:1rem 1.1rem; border-inline-start:1px solid var(--hairline-soft);
+      }
+      .pillar:first-child{ border-inline-start:0; }
+      .pillar-v{ font-size:1.45rem; font-weight:600; color:var(--amber); line-height:1.3; }
+      .pillar-v.ltr{ direction:ltr; unicode-bidi:embed; }
+      .pillar-l{ font-size:.92rem; font-weight:300; color:var(--ivory-dim); line-height:1.7; }
+      .spec-grid{
+        display:grid; grid-template-columns:repeat(2, 1fr); gap:.7rem; margin-top:1.5rem;
+      }
+      @media (max-width:560px){ .spec-grid{ grid-template-columns:1fr; } }
+      .spec-card{
+        border:1px solid var(--hairline); border-radius:.5rem;
+        padding:1.05rem 1.2rem; color:var(--ivory);
+        font-size:1.02rem; font-weight:500; line-height:1.8;
+        background:rgba(212,163,89,.05);
+      }
+      .cta-row .cta-btn{
+        display:inline-flex; align-items:center; min-height:2.9rem; padding:.55rem 1.4rem;
+        border:1px solid var(--amber-soft); border-radius:999px; cursor:pointer;
+        background:none; font-family:inherit;
+        color:var(--amber); font-size:1rem; font-weight:500;
+        transition:background .4s ease, color .4s ease;
+      }
+      .cta-row .cta-btn:hover{ background:var(--amber-a12); }
+      .cta-row .cta-btn.primary{ background:var(--amber); border-color:var(--amber); color:var(--navy-900); }
+      .cta-row .cta-btn.primary:hover{ background:var(--amber-bright); }
       /* Chips read as one family on every page */
       .kw-chip{
         display:inline-flex; align-items:center;
@@ -1406,7 +1441,7 @@
         <div class="cover-copy" id="coverCopy">
           <h1 class="cover-name" data-i18n="coverName">خليجنا للإنتاج</h1>
           <p class="cover-latin" lang="en">KHALIGENA&nbsp;PRODUCTIONS</p>
-          <p class="cover-line"><span class="rule" aria-hidden="true"></span><span class="txt" data-i18n="coverLine">دار إنتاج تلفزيوني وسينمائي — مدينة دبي للإعلام · منذ 2018</span><span class="rule" aria-hidden="true"></span></p>
+          <p class="cover-line"><span class="rule" aria-hidden="true"></span><span class="txt" data-i18n="coverLine">دار إنتاج تلفزيوني وسينمائي — دبي، الإمارات العربية المتحدة · منذ 2018</span><span class="rule" aria-hidden="true"></span></p>
         </div>
 
         <button class="scroll-cue" id="scrollCue" type="button">
@@ -1415,17 +1450,22 @@
         </button>
       </div>
             <div class="kw-block reveal">
-        <h2 class="kw-h" data-i18n="homeH">من دبي… نصنع الصورة التي تليق بريادة مؤسسات الإمارات</h2>
-        <p class="kw-p" data-i18n="homeP"><strong>خليجنا للإنتاج</strong> دار إنتاج تلفزيوني وسينمائي متكاملة مقرّها مدينة دبي للإعلام، الإمارات العربية المتحدة. منذ تأسيسها عام 2018، تتولى الشركة تنفيذ المشاريع المرئية الكبرى من الفكرة والتطوير الإبداعي حتى البث النهائي: إنتاج البرامج التلفزيونية، الأفلام المؤسسية والوثائقية، تغطية المؤتمرات والفعاليات بالبث المباشر متعدد الكاميرات، والتوثيق المرئي المتخصص لقطاعات التكنولوجيا والروبوتات والمصانع الذكية في كافة إمارات الدولة.</p>
-        <div class="kw-row">
-          <span class="kw-chip" data-i18n="kwH1">دار إنتاج تلفزيوني في دبي</span>
-          <span class="kw-chip" data-i18n="kwH2">إنتاج سينمائي وتجاري</span>
-          <span class="kw-chip" data-i18n="kwH3">أفلام تعريفية للشركات</span>
-          <span class="kw-chip" data-i18n="kwH4">تغطية مؤتمرات وبث مباشر</span>
-          <span class="kw-chip" data-i18n="kwH5">تصوير مصانع وتكنولوجيا</span>
-          <span class="kw-chip" data-i18n="kwH6">مونتاج وتدرّج ألوان</span>
-          <span class="kw-chip" data-i18n="kwH7">استوديو مدينة دبي للإعلام</span>
-          <span class="kw-chip" data-i18n="kwH8">محتوى تلفزيوني ورقمي</span>
+        <h2 class="kw-h" data-i18n="homeH">من دبي… معايير إنتاج تلفزيوني وسينمائي تليق بريادة مؤسسات الإمارات</h2>
+        <p class="kw-p" data-i18n="homeP"><strong>خليجنا للإنتاج</strong> دار إنتاج تلفزيوني وسينمائي متكاملة مقرّها دبي، نعمل مع القنوات التلفزيونية، الجهات الحكومية، والمؤسسات الرائدة في الإمارات. منذ 2018، نتولى تنفيذ المشاريع المرئية النوعية من التطوير الإبداعي والتصوير متعدد الكاميرات حتى المونتاج وتدرّج الألوان السينمائي والتسليم بمعايير البث الفضائي — ونواكب بعدساتنا قطاعات الصناعة الذكية والتكنولوجيا والابتكار في كافة إمارات الدولة.</p>
+        <div class="pillars">
+          <div class="pillar"><span class="pillar-v" data-i18n="pill1v">2018</span><span class="pillar-l" data-i18n="pill1l">تأسست في دبي، الإمارات العربية المتحدة</span></div>
+          <div class="pillar"><span class="pillar-v" data-i18n="pill2v">12 قطاعاً</span><span class="pillar-l" data-i18n="pill2l">تغطية ميدانية في كل الإمارات</span></div>
+          <div class="pillar"><span class="pillar-v ltr" data-i18n="pill3v">Broadcast-Grade</span><span class="pillar-l" data-i18n="pill3l">معايير البث الفضائي والسينمائي</span></div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-card" data-i18n="cardH1">الإنتاج التلفزيوني والوثائقي</div>
+          <div class="spec-card" data-i18n="cardH2">الأفلام المؤسسية للشركات الكبرى</div>
+          <div class="spec-card" data-i18n="cardH3">البث المباشر وتغطية المؤتمرات</div>
+          <div class="spec-card" data-i18n="cardH4">توثيق المصانع الذكية والتكنولوجيا</div>
+        </div>
+        <div class="cta-row hero-cta">
+          <button class="cta-btn primary" type="button" data-goto="services" data-i18n="heroSvc">استكشف خدماتنا الإنتاجية</button>
+          <button class="cta-btn" type="button" data-goto="contact" data-i18n="heroExec">تواصل مع الإدارة التنفيذية</button>
         </div>
       </div>
 
@@ -2699,7 +2739,7 @@
           menuBtn: "Menu", startProject: "Start a Project", nxLabel: "Next page", nxBack: "Back to",
           subAbout: "About the programme", subWhat: "What the programme offers", subHow: "How an episode is made", subEps: "Episodes", subPub: "Publications", subPress: "Published about us", subTesti: "Testimonials", subBook: "Book your discovery call",
           coverName: "Khaligena Productions",
-          coverLine: "Television & Film Production House — Dubai Media City · Est. 2018",
+          coverLine: "Television & Film Production House — Dubai, UAE · Est. 2018",
           scrollSlow: "Scroll slowly",
           s2cap: "In the studio — the lighting is set before filming",
           s2p1: "Field expertise and global broadcast standards from the heart of Dubai: we translate corporate milestones, industrial scale, and technological innovations across the UAE into broadcast-ready visual assets.",
@@ -2809,16 +2849,20 @@
           toTop: "Back to the top",
           colophon: "Khaligena Productions"
         ,
-          homeH: "From Dubai… Crafting Broadcast-Grade Visuals for UAE Industry Leaders",
-          homeP: "<strong>Khaligena Productions</strong> is a full-service television and film production house headquartered in Dubai Media City, United Arab Emirates. Since 2018, we have delivered end-to-end visual production from creative development to final master delivery: TV programming, corporate and documentary films, multi-camera live event broadcasting, and specialized visual documentation for technology, robotics, and smart manufacturing sectors across the UAE.",
-          kwH1: "TV Production House Dubai",
-          kwH2: "Commercial & Corporate Filmmaking",
-          kwH3: "Corporate Profile Films",
-          kwH4: "Live Event & Multi-Cam Broadcast",
-          kwH5: "Industrial & Robotics Filming",
-          kwH6: "Post-Production & Color Grading",
-          kwH7: "Dubai Media City Studio",
-          kwH8: "Broadcast & Digital Content",
+          homeH: "From Dubai… Broadcast & Film Standards Built for UAE Industry Leaders",
+          homeP: "<strong>Khaligena Productions</strong> is a full-service television and film production house based in Dubai, partnering with broadcast networks, government entities, and market-leading enterprises across the UAE. Since 2018, we have executed high-value visual productions from creative development and multi-camera filming to cinematic color grading and broadcast-grade delivery—documenting smart manufacturing, technology, and innovation across the Emirates.",
+          pill1v: "2018",
+          pill1l: "Founded in Dubai, UAE",
+          pill2v: "12",
+          pill2l: "Vital Sectors — Field Coverage Across the UAE",
+          pill3v: "Broadcast-Grade",
+          pill3l: "Broadcast & Cinema Standards",
+          cardH1: "TV & Documentary Production",
+          cardH2: "Enterprise & Corporate Films",
+          cardH3: "Multi-Cam Live Broadcast & Summits",
+          cardH4: "Smart Industry & Tech Documentation",
+          heroSvc: "Explore Production Capabilities",
+          heroExec: "Connect with Executive Production",
           aboutKwH: "Why do we document the economy?",
           aboutP: "Because the UAE economy is not told in numbers alone: behind every factory, shop and start-up stands an owner who built something from nothing. Our task is to bring these stories to the screen as their owners lived them — through filming, editing and directing — so they remain a documented record of a whole era of building this country, and a reference for anyone looking for serious companies in the Emirates and their sectors.",
           aboutKwL: "What our coverage follows",
