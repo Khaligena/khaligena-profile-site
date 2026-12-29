@@ -617,7 +617,7 @@
       .fact dd .ltr{ direction:ltr; unicode-bidi:embed; font-family:"Newsreader", Georgia, serif; letter-spacing:.04em; }
 
       .fields{ margin-top:2.2rem; }
-      .fields .spec-grid{ margin-top:0; }
+      .fields .spec-grid{ margin-top:0; grid-template-columns:repeat(3, 1fr); }
       .fields h2{
         margin:0 0 1.2rem; font-size:1.12rem; font-weight:500; color:var(--ivory);
       }
@@ -1287,7 +1287,7 @@
       .spec-grid{
         display:grid; grid-template-columns:repeat(2, 1fr); gap:.7rem; margin-top:1.5rem;
       }
-      @media (max-width:560px){ .spec-grid{ grid-template-columns:1fr; } }
+      @media (max-width:560px){ .spec-grid{ grid-template-columns:1fr; } .fields .spec-grid{ grid-template-columns:1fr; } }
       .spec-card{
         border:1px solid var(--hairline); border-radius:.5rem;
         padding:1.05rem 1.2rem; color:var(--ivory);
@@ -1560,68 +1560,59 @@
       </div>
 
       <div class="scene-body">
-        <h2 class="scene-title reveal" data-i18n="s5title">الخدمات</h2>
-        <p class="scene-sub reveal" data-i18n="s5sub">من الفكرة إلى الشاشة: التصوير والمونتاج والإنتاج</p>
+        <h2 class="scene-title reveal" data-i18n="s5title">قدرات إنتاجية متكاملة — من الفكرة إلى التسليم بمعايير البثّ</h2>
 
         <div class="ticker-strip reveal">
           <div class="ticker-viewport" style="height:min(560px,68svh);min-height:380px">
             <div class="ticker-roll" style="--td:105s">
               <div class="ticker-chunk">
-        <p data-i18n="s5intro">خلف كل حلقة فريق عمل كامل: مصوّرون ومهندسو صوت وإضاءة في موقع التصوير، وفنيّو المونتاج يراجعون اللقطة لقطة في <span class="term">ما بعد الإنتاج</span>، وعين مخرج تجمع الخيوط كلها قبل أن تخرج الحلقة إلى البث. الحرفة عندنا جماعية — واسم الضيف على الشاشة أمانة الفريق كله.</p>
+        <p data-i18n="s5intro">نُدير عمليات الإنتاج التلفزيوني، السينمائي، والتوثيق الصناعي بفرق متخصصة وتجهيزات بثّ متكاملة في دبي والإمارات — لنمنح كل جهة عملاً مرئياً جاهزاً للبثّ الفضائي والمنصات الرقمية.</p>
 
         <div class="svc-group">
-          <h3 data-i18n="svcG1">التصوير والمونتاج والتلفزيون — التخصص الأساسي</h3>
+          <h3 data-i18n="track1H">الإنتاج التلفزيوني والسينمائي</h3>
           <div class="svc">
-            <h4 data-i18n="svcN2">المونتاج وما بعد الإنتاج</h4>
-            <p data-i18n="svcD2">مونتاج احترافي للبرامج والحلقات والأفلام في دبي: قصّ اللقطات وترتيب المشاهد، <span class="term">تدرّج الألوان السينمائي (Color Grading)</span>، مزج الصوت وتنقيته، العناوين والغرافيك المتحرك، الترجمة والتعليق النصي — وتسليم نهائي بصيغ البث التلفزيوني والمنصات الرقمية.</p>
+            <h4 data-i18n="svcN2">إنتاج البرامج التلفزيونية والوثائقية</h4>
+            <p data-i18n="svcD2">تطوير وإنتاج البرامج التلفزيونية والأفلام الوثائقية من السيناريو والتصوير متعدد الكاميرات (Multi-Cam) حتى الإخراج والمونتاج والتسليم النهائي (Master Delivery) للقنوات الفضائية.</p>
           </div>
           <div class="svc">
-            <h4 data-i18n="svcN3">إنتاج البرامج التلفزيونية</h4>
-            <p data-i18n="svcD3">نطوّر وننتج البرامج التلفزيونية والوثائقية من الفكرة وكتابة السيناريو حتى التصوير في الاستوديو والمواقع، والإخراج، والمونتاج، والتسليم النهائي بمواصفات البث الفضائي.</p>
+            <h4 data-i18n="svcN3">الأفلام المؤسسية والتعريفية للشركات</h4>
+            <p data-i18n="svcD3">إنتاج أفلام تعريفية وترويجية تبرز القدرات التشغيلية والمشاريع الكبرى للشركات في الإمارات، مصمّمة لدعم المبيعات وعروض المستثمرين.</p>
           </div>
           <div class="svc">
-            <h4 data-i18n="svcN4">الخدمات التلفزيونية وإنتاج الاستوديو</h4>
-            <p data-i18n="svcD4">للقنوات والمؤسسات في الإمارات: تشمل هذه الخدمة التصوير التلفزيوني والسينمائي بكاميرات بث احترافية وفريق عمل كامل — مصوّرون ومهندسو صوت وإضاءة — مع تصوير وتسجيل داخل الاستوديو، وتغطية متعددة الكاميرات، وتصوير خارجي في أي موقع داخل الإمارات بإضاءة تُبنى على طبيعة المكان وشخصية من يقف أمام الكاميرا، وتسجيل الفعاليات المباشرة، ومونتاج يجهّز المادة للبث.</p>
+            <h4 data-i18n="svcN4">تغطية المؤتمرات والفعاليات والبث المباشر</h4>
+            <p data-i18n="svcD4">إدارة البث المباشر والتغطية متعددة الكاميرات للمؤتمرات والقمم وإطلاق المشاريع، مع مونتاج فوري وتسليم ملخصات فيديو في نفس اليوم.</p>
           </div>
           <div class="svc">
-            <h4 data-i18n="svcN5">لقاءات ومقابلات قادة الأعمال</h4>
-            <p data-i18n="svcD5">مقابلات تلفزيونية مصوّرة مع أصحاب الشركات وقادة الأعمال — تخصص الشركة منذ 2018. تُبنى الحلقة حول قصة الضيف وشركته، وتُصوَّر في الاستوديو أو في مقرّ عمله، وتخرج في حلقة كاملة جاهزة للبث.</p>
+            <h4 data-i18n="svcN5">الإنتاج التلفزيوني وتجهيز الاستوديو</h4>
+            <p data-i18n="svcD5">توفير طواقم تصوير متكاملة (مخرجون، مديرو تصوير، إضاءة وهندسة صوت) مع التصوير داخل الاستوديو أو في أي موقع ميداني داخل الإمارات.</p>
           </div>
           <div class="svc">
-            <h4 data-i18n="svcN6">إنتاج الحلقات والأفلام المؤسسية وتسليم النسخ المعتمدة</h4>
-            <p data-i18n="svcD6">نسلّم عملاءنا — قنوات ومؤسسات وشركات — النسخ النهائية المعتمدة وموادهم الأرشيفية بعد البث والنشر: سجلّ مرئي موثّق لأعمالهم يبقى في أرشيفهم ويخدم قنواتهم ومنصاتهم.</p>
+            <h4 data-i18n="svcN6">المونتاج وتدرّج الألوان السينمائي وهندسة الصوت</h4>
+            <p data-i18n="svcD6">مونتاج احترافي، تدرّج الألوان السينمائي (Color Grading)، هندسة ومزج الصوت بمعايير البثّ (Broadcast Audio Mixing)، الجرافيك المتحرك، والترجمة.</p>
           </div>
           <div class="svc">
-            <h4 data-i18n="svcN7">إنتاج المحتوى الإبداعي</h4>
-            <p data-i18n="svcD7">أفلام تعريفية بالشركات والمؤسسات، ومحتوى قصير للتلفزيون والمنصات الرقمية: فكرة ونص وتصوير ومونتاج من فريق واحد يعرف المادة من أولها.</p>
-          </div>
-          <div class="svc">
-            <h4 data-i18n="svcN8">تغطية الفعاليات والبث المباشر</h4>
-            <p data-i18n="svcD8">تغطية مصوّرة متعددة الكاميرات للمؤتمرات والإطلاقات والمناسبات الوطنية في الإمارات، مع بث مباشر، ومقاطع مختصرة تُحرَّر وتُسلَّم في اليوم نفسه.</p>
+            <h4 data-i18n="svcN7">إنتاج الحلقات والأفلام المؤسسية وتسليم النسخ المعتمدة</h4>
+            <p data-i18n="svcD7">تسليم العملاء — قنوات ومؤسسات وشركات — النسخ النهائية المعتمدة (Master Delivery) والمواد الأرشيفية المنظمة لاستخدامها عبر منصاتهم وقنواتهم.</p>
           </div>
         </div>
 
         <div class="svc-group">
-          <h3 data-i18n="svcG2">التكنولوجيا والروبوتات والصناعة الذكية</h3>
+          <h3 data-i18n="track2H">التوثيق الصناعي والتكنولوجي المتخصص</h3>
           <div class="svc">
-            <h4 data-i18n="svcN9">خدمات التكنولوجيا وحلولها</h4>
-            <p data-i18n="svcD9">أفلام وبرامج تلفزيونية تعرض شركات التكنولوجيا وحلولها — التحول الرقمي والخدمات الذكية والمنصات الجديدة — من داخل مقارّها ومواقع عملها، وبأصوات الفرق التي تبنيها.</p>
+            <h4 data-i18n="svcN8">توثيق المصانع الذكية وخطوط الإنتاج</h4>
+            <p data-i18n="svcD8">تصوير ميداني للمصانع وخطوط الإنتاج المؤتمتة في الإمارات قبل التحديث وبعده، وإنتاج أفلام السلامة والتدريب التشغيلي من قلب الموقع.</p>
           </div>
           <div class="svc">
-            <h4 data-i18n="svcN10">تطوير التكنولوجيا والحلول الرقمية</h4>
-            <p data-i18n="svcD10">نواكب شركات تطوير التكنولوجيا بالكاميرا والمونتاج: أفلام شرح وإطلاق منتجات ومحتوى تدريبي للأنظمة الجديدة، يُصوَّر حيث تُبنى الحلول فعلاً لا في استوديو مغلق.</p>
+            <h4 data-i18n="svcN9">تغطية قطاع الروبوتات والأتمتة</h4>
+            <p data-i18n="svcD9">تقارير وأفلام استعراضية توثق تقنيات الروبوتات والأنظمة الذكية أثناء عملها الفعلي في القطاعات الصناعية والخدمية.</p>
           </div>
           <div class="svc">
-            <h4 data-i18n="svcN11">تطوير الروبوتات</h4>
-            <p data-i18n="svcD11">تغطية تلفزيونية لتطوير الروبوتات في الإمارات: تصوير الروبوتات أثناء عملها، ولقاءات مع مطوّريها، وتقارير عن الأتمتة في الخدمات والصناعة والحياة اليومية.</p>
+            <h4 data-i18n="svcN10">أفلام الشركات التقنية والتحول الرقمي</h4>
+            <p data-i18n="svcD10">أفلام إطلاق المنتجات التقنية وشرح المنصات الرقمية من داخل مقارّ الشركات ومراكز الابتكار لإبراز الأثر التشغيلي الفعلي.</p>
           </div>
           <div class="svc">
-            <h4 data-i18n="svcN12">خدمات البرمجة</h4>
-            <p data-i18n="svcD12">برمجة للإعلام والنشر الرقمي: مواقع البرامج، وأرشيفات الفيديو، وتجهيز البث الرقمي، ومنصات رقمية للحلقات.</p>
-          </div>
-          <div class="svc">
-            <h4 data-i18n="svcN13">حلول المصانع الآلية والذكية</h4>
-            <p data-i18n="svcD13">توثيق مصوّر لتحديث المصانع الآلية والذكية في الإمارات: خطوط الإنتاج قبل التحديث وبعده، ولقاءات مع الملّاك والمهندسين، وأفلام شرح وتدريب تُبنى على ما صُوّر في الموقع نفسه.</p>
+            <h4 data-i18n="svcN11">المنصات الرقمية وأرشفة الفيديو</h4>
+            <p data-i18n="svcD11">تطوير المواقع الرقمية للبرامج التلفزيونية وبناء أنظمة أرشفة الفيديو السحابية لتنظيم المحتوى وتسهيل البث والوصول.</p>
           </div>
         </div>
               </div>
@@ -1651,7 +1642,7 @@
           </ul>
         </div>
         <h3 class="kw-h" style="font-size:1.3rem;margin-top:2.2rem" data-i18n="svcWhoH">لمن نُنتج؟</h3>
-        <p class="kw-p" data-i18n="svcWhoP">للقنوات التلفزيونية والمؤسسات والشركات الخاصة في الإمارات: أصحاب شركات يريدون سجلاً تلفزيونياً لقصصهم، وجهات تنظّم مؤتمرات وفعاليات تحتاج تغطية مصوّرة وبثاً مباشراً، وفرق تكنولوجيا وروبوتات ومصانع ذكية تريد أن تُرى وهي تعمل.</p>
+        <p class="kw-p" data-i18n="svcWhoP">للقنوات التلفزيونية والمؤسسات والشركات الخاصة في الإمارات — من أصحاب الشركات الباحثين عن سجلّ تلفزيوني لقصصهم، إلى منظّمي المؤتمرات والفعاليات، وفرق التكنولوجيا والروبوتات والمصانع الذكية.</p>
         <div class="kw-row">
           <span class="kw-chip" data-i18n="kwS1">شركة إنتاج وتصوير في دبي</span>
           <span class="kw-chip" data-i18n="kwS2">مونتاج وتدرّج ألوان سينمائي</span>
@@ -1665,6 +1656,11 @@
       </div>
 
       
+
+      <div class="cta-row svc-cta reveal">
+          <button class="cta-btn" type="button" data-goto="projects" data-i18n="svcCtaProjects">استعرض مشاريعنا والقطاعات</button>
+          <button class="cta-btn primary" type="button" data-goto="contact" data-i18n="svcCtaStart">ابدأ مشروعك الآن</button>
+        </div>
 
       <div class="page-next">
         <span class="pn-label" data-i18n="nxLabel">الصفحة التالية</span>
@@ -2272,8 +2268,6 @@
             <button class="svc-chip" type="button" data-goto="services" data-i18n="svcN9">خدمات التكنولوجيا وحلولها</button>
             <button class="svc-chip" type="button" data-goto="services" data-i18n="svcN10">تطوير التكنولوجيا والحلول الرقمية</button>
             <button class="svc-chip" type="button" data-goto="services" data-i18n="svcN11">تطوير الروبوتات</button>
-            <button class="svc-chip" type="button" data-goto="services" data-i18n="svcN12">خدمات البرمجة</button>
-            <button class="svc-chip" type="button" data-goto="services" data-i18n="svcN13">حلول المصانع الآلية والذكية</button>
         </div>
       </aside>
       <nav class="gf-links">
@@ -2800,35 +2794,30 @@
           sec10n: "Education and knowledge", sec10p: "Dubai International Academic City",
           sec11n: "Retail and shopping", sec11p: "Dubai Mall",
           sec12n: "Aviation and air transport", sec12p: "Dubai International Airport",
-          s5title: "Services",
-          s5sub: "From idea to screen: filming, editing and production",
-          s5intro: "Behind every episode stands a full crew: camera operators, sound and lighting engineers on location, editors reviewing the picture shot by shot in <span class=\"term\">post-production</span>, and a director's eye drawing all the threads together before the episode goes out to air. With us the craft is collective — and the guest's name on screen is a trust held by the whole team.",
-          svcG1: "Filming, editing and television — the core specialisation",
-          svcN2: "Editing and post-production",
-          svcD2: "Professional editing of programmes, episodes and films in Dubai: cutting the shots and ordering the scenes, <span class=\"term\">Cinematic Color Grading</span>, sound mixing and cleaning, titles and motion graphics, subtitling and on-screen text — and final delivery in television broadcast and digital platform formats.",
-          svcN3: "Television programme production",
-          svcD3: "We develop and produce television programmes and documentaries — from concept and scripting to studio and location filming, directing, editing, and final delivery to satellite broadcast specifications.",
-          svcN4: "Television services and studio production",
-          svcD4: "For channels and institutions in the UAE: this service covers television and cinematic filming with professional broadcast cameras and a full crew — camera operators, sound and lighting engineers — including filming and recording inside the studio, multi-camera coverage, and outdoor filming at any location inside the UAE, with lighting built around the nature of the place and the character of the person in front of the camera, recording of live events, and editing that prepares the material for broadcast.",
-          svcN5: "Interviews with business leaders",
-          svcD5: "Filmed television interviews with company owners and business leaders — the company's specialisation since 2018. The episode is built around the guest's story and their company, filmed in the studio or at their workplace, and comes out as a complete episode ready for broadcast.",
-          svcN6: "Episode & corporate film production — delivery of approved masters",
-          svcD6: "We deliver to our clients — channels, institutions and companies — the approved final masters and their archive materials after broadcast and publication: a documented visual record of their work that stays in their archive and serves their own channels and platforms.",
-          svcN7: "Creative content production",
-          svcD7: "Profile films for companies and institutions, and short content for television and digital platforms: idea, script, filming and editing from a single team that knows the material from the start.",
-          svcN8: "Event coverage and live broadcast",
-          svcD8: "Multi-camera filmed coverage of conferences, launches and national occasions in the UAE, with live broadcast, and short clips edited and delivered the same day.",
-          svcG2: "Technology, robotics and smart industry",
-          svcN9: "Technology services and solutions",
-          svcD9: "Television films and programmes presenting technology companies and their solutions — digital transformation, smart services and new platforms — from inside their headquarters and workplaces, in the voices of the teams building them.",
-          svcN10: "Technology development and digital solutions",
-          svcD10: "We follow technology development companies with our cameras and editing: explainer films, product launch films and training content for new systems, filmed where the solutions are actually built, not in a closed studio.",
-          svcN11: "Robotics development",
-          svcD11: "Television coverage of robotics development in the UAE: filming robots as they work, interviews with their developers, and reports on automation in services, industry and daily life.",
-          svcN12: "Programming services",
-          svcD12: "Programming for media and digital publishing: programme websites, video archives, digital broadcast preparation, and digital platforms for episodes.",
-          svcN13: "Automated and smart factory solutions",
-          svcD13: "Filmed documentation of the upgrading of automated and smart factories in the UAE: production lines before the upgrade and after it, interviews with owners and engineers, and explainer and training films built on what was filmed on site.",
+          s5title: "End-to-End Production Capabilities — Concept to Broadcast Delivery",
+          s5intro: "We execute television, commercial, and industrial productions with specialized crews and broadcast-grade equipment across Dubai and the UAE—delivering ready-to-air visual assets for satellite networks and digital platforms.",
+          track1H: "Broadcast & Commercial Production",
+          svcN2: "TV Programming & Documentaries",
+          svcD2: "End-to-end production of TV series and documentaries—from scripting and Multi-Cam filming to directing, editing, and Master Delivery for broadcast networks.",
+          svcN3: "Corporate & Brand Films",
+          svcD3: "High-impact corporate and brand films showcasing operational scale and flagship projects across the UAE—engineered to empower sales and investor relations.",
+          svcN4: "Live Events & Multi-Cam Broadcast",
+          svcD4: "Multi-camera production and live streaming for conferences, summits, and flagship launches, including same-day highlight edits for immediate release.",
+          svcN5: "TV Services & Studio Production",
+          svcD5: "Turnkey broadcast crews (directors, DOPs, lighting, and sound engineers) for in-studio or on-location filming anywhere in the UAE.",
+          svcN6: "Post-Production, Color Grading & Audio",
+          svcD6: "Editorial cutting, Cinematic Color Grading, Broadcast Audio Mixing, motion graphics, and bilingual subtitling.",
+          svcN7: "Episode & Corporate Film Delivery",
+          svcD7: "Delivering approved Master files and structured visual archives to networks, institutions, and enterprises for multi-platform deployment.",
+          svcN8: "Smart Factories & Industrial Filming",
+          svcD8: "On-site filming of automated factories and production lines across the UAE, including operational training and safety films.",
+          track2H: "Industrial, Tech & Smart Solutions",
+          svcN9: "Robotics & Automation Documentation",
+          svcD9: "Visual documentation and showcase films capturing robotics and automation systems operating live in industrial and service environments.",
+          svcN10: "Tech & Digital Transformation Films",
+          svcD10: "Product launch films and visual explainers for tech companies and digital platforms, filmed inside innovation hubs to demonstrate real-world impact.",
+          svcN11: "Digital Media Platforms & Video Archiving",
+          svcD11: "Custom web platforms for broadcast programs and structured video archiving systems for seamless media management and streaming.",
           s6title: "Behind the Scenes",
           s6sub: "Filming days our guests documented with their own cameras",
           bts1t: "Behind the scenes — filming the Caspaiou showroom",
@@ -2888,7 +2877,9 @@
           inc11: "An organised digital video archive of episodes",
           inc12: "Delivery of final masters and archive materials to clients",
           svcWhoH: "Who do we produce for?",
-          svcWhoP: "For television channels, institutions and private companies in the UAE: company owners who want a television record of their stories, organisations running conferences and events that need filmed coverage and live broadcast, and technology, robotics and smart factory teams that want to be seen at work.",
+          svcWhoP: "For television channels, institutions and private companies in the UAE — from company owners seeking a television record of their stories, to conference and event organisers, and technology, robotics and smart factory teams.",
+          svcCtaProjects: "Explore Our Projects & Sectors",
+          svcCtaStart: "Start Your Project Now",
           kwS1: "Production & Filming Company in Dubai",
           kwS2: "Editing & Cinematic Color Grading",
           kwS3: "TV & Film Production in the UAE",
