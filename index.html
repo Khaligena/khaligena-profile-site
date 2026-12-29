@@ -1196,6 +1196,12 @@
       .kw-p{ margin:0 0 1.1rem; font-size:clamp(1.03rem, 2.8vw, 1.18rem); font-weight:300; line-height:2.1; color:var(--ivory-dim); }
       .kw-p strong{ color:var(--ivory); font-weight:500; }
       .kw-row{ display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.15rem; }
+      /* Contact page only (BTS preview 2026-12-29): the six project-scope
+         chips read as one tidy grid that leads the eye to the action
+         buttons below — DOM, texts and the seq animation are untouched */
+      #scene6 .kw-row{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+      #scene6 .kw-chip{ justify-content:center; text-align:center; border-radius:1rem; padding:.6rem .9rem; }
+      @media (max-width:640px){ #scene6 .kw-row{ grid-template-columns:1fr; } }
       .kw-chip{
         border:1px solid var(--ivory-a16); border-radius:999px;
         padding:.42rem 1rem; font-size:.9rem; font-weight:400; color:var(--ivory-dim);
@@ -1952,7 +1958,7 @@
 
       <div class="scene-body">
         <h2 class="scene-title reveal" data-i18n="s6title">خلف الكواليس</h2>
-        <p class="scene-sub reveal" data-i18n="s6sub">أيام تصوير وثّقها ضيوفنا بعدساتهم</p>
+        <p class="scene-sub reveal" data-i18n="s6sub">من مواقع التصوير — توثيق حيّ لفرقنا أثناء التنفيذ</p>
 
         <div class="ticker-strip reveal">
           <div class="ticker-viewport" style="height:min(520px,64svh);min-height:360px">
@@ -1969,7 +1975,7 @@
           </li>
         </ul>
 
-        <p style="margin-top:2.2rem" data-i18n="s6close">خليجنا للإنتاج — شركة تصوير ومونتاج وإنتاج تلفزيوني في دبي، الإمارات العربية المتحدة. منذ 2018 ونحن نوثّق قصص الشركات التي تبني اقتصاد هذا البلد، حلقة بعد حلقة وفيلماً بعد فيلم. إن كان لديك إنتاج تريد صنعه، أو قصة شركة تستحق أن تُروى على الشاشة، راسلنا على البريد أدناه أو عبر واتساب.</p>
+        <p style="margin-top:2.2rem" data-i18n="s6close">نُنفّذ مشاريعنا الميدانية في الاستوديو ومواقع العمل بأعلى معايير الإضاءة، التصوير متعدد الكاميرات، وتدرّج الألوان السينمائي. تواصل مع الإدارة التنفيذية لبدء مشروعك القادم.</p>
 
         <h3 class="block-h" data-i18n="chH">القنوات الرسمية</h3>
         <ul class="channels">
@@ -1997,7 +2003,7 @@
 
             <div class="kw-block reveal">
         <h2 class="kw-h" data-i18n="ctKwH">ابدأ مشروعك — ماذا يمكننا أن نصنع لك؟</h2>
-        <p class="kw-p" data-i18n="ctKwP">اكتب لنا نوع الإنتاج الذي تريده وموضوعه، وسنرد عليك بما يلزم لبدئه: من الفكرة والكتابة إلى التصوير والمونتاج والتسليم النهائي.</p>
+        <p class="kw-p" data-i18n="ctKwP">حدّد نطاق مشروعك المرئي وتواصل معنا مباشرة — يتولّى فريقنا التنفيذي التخطيط، التصوير، المونتاج، والتسليم النهائي.</p>
         <div class="kw-row">
           <span class="kw-chip" data-i18n="kwC1">حلقة تلفزيونية عن شركتك</span>
           <span class="kw-chip" data-i18n="kwC2">فيلم تعريفي بشركتك أو مؤسستك</span>
@@ -2521,12 +2527,12 @@
           svcN11: "Digital Media Platforms & Video Archiving",
           svcD11: "Custom web platforms for broadcast programs and structured video archiving systems for seamless media management and streaming.",
           s6title: "Behind the Scenes",
-          s6sub: "Filming days our guests documented with their own cameras",
+          s6sub: "On Location — Live Documentation of Our Crews in Action",
           bts1t: "Behind the scenes — filming the Caspaiou showroom",
           bts1m: "Filmed by <span class=\"h\">@caspaiou</span> · March 2025 · <a href=\"https://www.instagram.com/reel/DHTN_XGpnbo/\" target=\"_blank\" rel=\"noopener\">Watch on Instagram</a>",
           bts2t: "Behind the scenes — the Khaligena Productions crew on location",
           bts2m: "Filmed by <span class=\"h\">@dana.excellent.interiors.llc</span> · May 2025 · <a href=\"https://www.instagram.com/reel/DJjpFIjs7WN/\" target=\"_blank\" rel=\"noopener\">Watch on Instagram</a>",
-          s6close: "Khaligena Productions — a filming, editing and television production company in Dubai, United Arab Emirates. Since 2018 we have been documenting the stories of the companies building this country's economy, episode after episode and film after film. If you have a production you want to make, or a company story that deserves to be told on screen, write to us at the email below or over WhatsApp.",
+          s6close: "We execute studio and on-location productions to broadcast standards in lighting, multi-camera filming, and cinematic color grading. Connect with our executive team to initiate your next production.",
           chH: "Official channels",
           chIg: "Instagram",
           chIgA: "Company account · <span class=\"ltr\">@khalijenaproductions</span>",
@@ -2635,7 +2641,7 @@
           emBookH: "Book your discovery call — 45 minutes",
           emBookP: "One 45-minute discovery call is enough to present your company's story and define your episode's themes: book directly through the booking link, or write to us to request an appearance or nominate a guest, and we will confirm the details with you.",
           ctKwH: "Start your project — what can we make for you?",
-          ctKwP: "Write to us with the kind of production you want and its subject, and we will reply with what is needed to start it: from the idea and the writing to filming, editing and final delivery.",
+          ctKwP: "Define your visual production scope and connect with us directly—our executive team handles planning, filming, editing, and final master delivery.",
           kwC1: "A television episode about your company",
           kwC2: "A profile film for your company or institution",
           kwC3: "Conference or event coverage",
