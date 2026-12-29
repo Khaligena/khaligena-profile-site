@@ -618,6 +618,10 @@
 
       .fields{ margin-top:2.2rem; }
       .fields .spec-grid{ margin-top:0; grid-template-columns:repeat(3, 1fr); }
+      .sec-cards.spec-grid{ grid-template-columns:repeat(3, 1fr); }
+      .sec-card .sec-card-name{ display:inline; font-size:1.04rem; font-weight:600; color:var(--ivory); }
+      .sec-card .sec-card-line{ margin-top:.35rem; font-size:.94rem; font-weight:400; color:var(--ivory-dim); line-height:1.75; }
+      @media (max-width:560px){ .sec-cards.spec-grid{ grid-template-columns:1fr; } }
       .fields h2{
         margin:0 0 1.2rem; font-size:1.12rem; font-weight:500; color:var(--ivory);
       }
@@ -1914,16 +1918,14 @@
       </div>
 
       <div class="scene-body">
-        <h2 class="scene-title reveal" data-i18n="s4title">نصوّر اقتصاد الإمارات من دبي</h2>
+        <h2 class="scene-title reveal" data-i18n="s4title">نوثّق قطاعات الاقتصاد والابتكار في الإمارات من قلب الميدان</h2>
         <p class="scene-sub reveal" data-i18n="s4sub">مقرّنا مدينة دبي للإعلام — ومنها ننطلق إلى مواقع التصوير</p>
 
         <div class="ticker-strip reveal">
           <div class="ticker-viewport" style="height:min(400px,56svh);min-height:300px">
             <div class="ticker-roll" style="--td:28s">
               <div class="ticker-chunk">
-        <p data-i18n="s4p1">مقرّ خليجنا للإنتاج في مدينة دبي للإعلام، وتعمل الشركة من دبي منذ عام 2018. من هنا يخرج فريق التصوير إلى الاستوديو وإلى مقارّ الشركات: لقاءاتنا مع أصحاب الشركات ورؤسائها تُصوَّر حيث يعملون فعلاً، كما في حلقة الشيخ صقر بن محمد القاسمي التي صُوّرت في مكتبه.</p>
-
-        <p data-i18n="s4p2">يعمل ضيوفنا في قطاعات متعددة داخل الإمارات: التجارة والخدمات اللوجستية، والمال والأعمال، والسياحة والضيافة، والتكنولوجيا والصناعة الذكية، والإعلام والإنتاج. ولكل ضيف منهم عملٌ بناه في شركته، وحلقة تلفزيونية توثّقه بصوته.</p>
+        <p data-i18n="s4p1">من مقرّنا في دبي، تنتقل طواقم خليجنا للإنتاج بتجهيزاتها السينمائية إلى مواقع العمل الفعلية عبر 12 قطاعاً حيوياً في دولة الإمارات — لنصوّر خطوط الإنتاج، المشاريع العمرانية، المنشآت اللوجستية، والابتكارات التقنية من داخل المصانع والمقارّ التنفيذية.</p>
 
         <p data-i18n="s4p3">مدينة دبي للإعلام منطقة حرّة متخصصة تجمع شركات الإعلام والإنتاج، وفيها يقع مقرّنا: <span class="ltr">Media City B4</span>، ص.ب. 4422، دبي.</p>
               </div>
@@ -1934,232 +1936,7 @@
 
       </div>
 
-      <div class="sectors-wide reveal">
-        <div class="storyboard">
-          <h2 data-i18n="sbH">قطاعات صوّرناها في حلقاتنا</h2>
-          <div class="sb-frame" id="sectorFrame" role="group" aria-label="إطار واحد تصعد فيه صور اثني عشر قطاعاً تباعاً" data-i18n-aria="sbGroup">
-            <div class="sb-slide is-on">
-              <div class="sb-photo" style="background-image:url('assets/sector-logistics.jpg')" role="img" aria-label="ميناء جبل علي في دبي من الجو — رافعات صفراء وخضراء فوق صفوف الحاويات بجانب البحر" data-i18n-aria="secAlt1"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">01</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec1n">التجارة والخدمات اللوجستية</p>
-                  <p class="sb-place" data-i18n="sec1p">ميناء جبل علي — دبي</p>
-                  <p class="sb-desc" data-i18n="secS1">بوابة الإمارات التجارية إلى العالم — موانئ ومناطق حرة وسلاسل إمداد لا تتوقف</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/sector-finance.jpg" role="img" aria-label="بوابة مركز دبي المالي العالمي — مبنى القوس الحجري تحيط به أبراج المكاتب" data-i18n-aria="secAlt2"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">02</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec2n">المال والأعمال</p>
-                  <p class="sb-place" data-i18n="sec2p">بوابة مركز دبي المالي العالمي</p>
-                  <p class="sb-desc" data-i18n="secS2">المال الذي يحرّك الأعمال — بنوك واستثمار وتمويل يخدم كل القطاعات</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/sector-tourism.jpg" role="img" aria-label="برج العرب في دبي عند الغروب — الفندق الشراعي على جزيرته في البحر" data-i18n-aria="secAlt3"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">03</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec3n">السياحة والضيافة</p>
-                  <p class="sb-place" data-i18n="sec3p">برج العرب — دبي</p>
-                  <p class="sb-desc" data-i18n="secS3">وجهة عالمية للضيافة — فنادق ومعالم وفعاليات على مدار العام</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/sector-tech.jpg" role="img" aria-label="متحف المستقبل في دبي — المبنى الحلقي المغطى بالخط العربي عند الغروب" data-i18n-aria="secAlt4"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">04</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec4n">التكنولوجيا والصناعة الذكية</p>
-                  <p class="sb-place" data-i18n="sec4p">متحف المستقبل — دبي</p>
-                  <p class="sb-desc" data-i18n="secS4">اقتصاد المعرفة — مدن ذكية وخدمات رقمية وروبوتات تدخل كل مجال</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/sector-media.jpg" role="img" aria-label="كاميرا بث تلفزيوني احترافية داخل استوديو تصوير" data-i18n-aria="secAlt5"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">05</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec5n">الإعلام والإنتاج</p>
-                  <p class="sb-place" data-i18n="sec5p">استوديو تلفزيوني</p>
-                  <p class="sb-desc" data-i18n="secS5">صناعة القصة نفسها — قنوات واستوديوهات وإنتاج يوظّف مهناً كثيرة</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/econ-realestate.jpg" role="img" aria-label="أبراج دبي مارينا السكنية عند الغسق تنعكس على مياه المرسى وبجانبها يخت" data-i18n-aria="secAlt6"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">06</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec6n">العقارات والتطوير العمراني</p>
-                  <p class="sb-place" data-i18n="sec6p">أبراج دبي مارينا</p>
-                  <p class="sb-desc" data-i18n="secS6">مدن تُبنى باستمرار — مشاريع عمرانية تعيد رسم أفق دبي</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/econ-factory.jpg" role="img" aria-label="مصنع سيارات حديث — أذرع روبوتية برتقالية تعمل على هياكل سيارات فوق خط إنتاج مؤتمت" data-i18n-aria="secAlt7"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">07</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec7n">الصناعة والتصنيع</p>
-                  <p class="sb-place" data-i18n="sec7p">خط إنتاج مؤتمت</p>
-                  <p class="sb-desc" data-i18n="secS7">الصناعة ركيزة التنويع — مصانع ومناطق صناعية تنتج للسوق المحلي وللتصدير</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/sector-energy.jpg" role="img" aria-label="مجمع محمد بن راشد آل مكتوم للطاقة الشمسية في دبي من الجو — صفوف الألواح الشمسية تمتد في الصحراء إلى الأفق" data-i18n-aria="secAlt8"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">08</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec8n">الطاقة والاستدامة</p>
-                  <p class="sb-place" data-i18n="sec8p">مجمع الطاقة الشمسية — دبي</p>
-                  <p class="sb-desc" data-i18n="secS8">من الشمس إلى الشبكة — طاقة نظيفة تقود المرحلة المقبلة من الاقتصاد</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/sector-health.jpg" role="img" aria-label="المستشفى الأمريكي في دبي — مبنى حديث بواجهات زجاجية تحيط به أشجار النخيل" data-i18n-aria="secAlt9"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">09</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec9n">الصحة والرعاية الطبية</p>
-                  <p class="sb-place" data-i18n="sec9p">المستشفى الأمريكي — دبي</p>
-                  <p class="sb-desc" data-i18n="secS9">رعاية بمعايير عالمية — مستشفيات ومدن طبية وسياحة علاجية</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/sector-education.jpg" role="img" aria-label="طلاب أمام مبنى مدينة دبي الأكاديمية العالمية" data-i18n-aria="secAlt10"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">10</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec10n">التعليم والمعرفة</p>
-                  <p class="sb-place" data-i18n="sec10p">مدينة دبي الأكاديمية العالمية</p>
-                  <p class="sb-desc" data-i18n="secS10">المعرفة أول الاستثمار — جامعات ومدارس تبني كفاءات المستقبل</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/sector-retail.jpg" role="img" aria-label="ردهة دبي مول الدائرية متعددة الطوابق بمحلات التجزئة حولها" data-i18n-aria="secAlt11"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">11</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec11n">التجزئة والتسوّق</p>
-                  <p class="sb-place" data-i18n="sec11p">دبي مول</p>
-                  <p class="sb-desc" data-i18n="secS11">وجهة تسوّق عالمية — مراكز كبرى وأسواق تقليدية وتجارة إلكترونية متنامية</p>
-                </div>
-              </div>
-            </div>
-            <div class="sb-slide">
-              <div class="sb-photo" data-bg="assets/sector-aviation.jpg" role="img" aria-label="طائرة إيرباص A380 تابعة لطيران الإمارات على مدرج مطار دبي الدولي وأخرى تقلع خلفها" data-i18n-aria="secAlt12"></div>
-              <div class="sb-shade"></div>
-              <div class="sb-content">
-                <p class="sb-shot">12</p>
-                <div>
-                  <p class="sb-name" data-i18n="sec12n">الطيران والنقل الجوي</p>
-                  <p class="sb-place" data-i18n="sec12p">مطار دبي الدولي</p>
-                  <p class="sb-desc" data-i18n="secS12">أجنحة الإمارات تصل العالم — مطارات وشحن جوي يربط القارات</p>
-                </div>
-              </div>
-            </div>
-            <span class="sb-count" id="sectorCount" aria-hidden="true">01 / 12</span>
-            <span class="sb-line" id="sectorProgress" aria-hidden="true"><i></i></span>
-          </div>
-          <div class="sb-dots" id="sectorDots" role="group" aria-label="اختيار القطاع" data-i18n-aria="secDotsLabel">
-            <button class="sb-dot on" type="button" data-sector="0" aria-label="القطاع 01 — التجارة والخدمات اللوجستية" data-i18n-aria="secDot1"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="1" aria-label="القطاع 02 — المال والأعمال" data-i18n-aria="secDot2"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="2" aria-label="القطاع 03 — السياحة والضيافة" data-i18n-aria="secDot3"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="3" aria-label="القطاع 04 — التكنولوجيا والصناعة الذكية" data-i18n-aria="secDot4"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="4" aria-label="القطاع 05 — الإعلام والإنتاج" data-i18n-aria="secDot5"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="5" aria-label="القطاع 06 — العقارات والتطوير العمراني" data-i18n-aria="secDot6"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="6" aria-label="القطاع 07 — الصناعة والتصنيع" data-i18n-aria="secDot7"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="7" aria-label="القطاع 08 — الطاقة والاستدامة" data-i18n-aria="secDot8"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="8" aria-label="القطاع 09 — الصحة والرعاية الطبية" data-i18n-aria="secDot9"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="9" aria-label="القطاع 10 — التعليم والمعرفة" data-i18n-aria="secDot10"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="10" aria-label="القطاع 11 — التجزئة والتسوّق" data-i18n-aria="secDot11"><i></i></button>
-            <button class="sb-dot" type="button" data-sector="11" aria-label="القطاع 12 — الطيران والنقل الجوي" data-i18n-aria="secDot12"><i></i></button>
-          </div>
-        </div>
-      </div>
-    
-            <div class="sec-guide reveal">
-        <h2 class="sec-guide-h" data-i18n="guideH">قطاعات الاقتصاد الإماراتي التي نوثّقها — ولماذا تهمّ</h2>
-        <p class="sec-guide-p" data-i18n="guideP">لا يقوم اقتصاد الإمارات على قطاع واحد: التجارة والموانئ، والمال، والصناعة، والطاقة، والسياحة، والتكنولوجيا تعمل معاً كمنظومة واحدة — الموانئ تغذّي التجارة، والمال يموّل المشاريع، والطيران يصل الأسواق، والصناعة تنتج ما يُصدَّر. لذلك تجوّلت كاميرتنا بين هذه القطاعات كلها؛ وفيما يلي خريطتها الاثنا عشر: أهمية كل قطاع، وما الذي نوثّقه فيه.</p>
-        <div class="sec-grid">
-          <div class="sec-item">
-            <h3><span class="sec-no">01</span><span data-i18n="sec1n">التجارة والخدمات اللوجستية</span></h3>
-            <p data-i18n="secD1">تقوم الإمارات على موقع يصل الشرق بالغرب، وموانئها ومناطقها الحرة — وفي مقدمتها ميناء جبل علي — تجعلها بوابة للتجارة وإعادة التصدير وسلاسل الإمداد في المنطقة كلها. نوثّق شركات الشحن والتخزين والتوزيع من داخل الموانئ والمستودعات، حيث تتحرك البضائع ولا تتوقف الحركة.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">02</span><span data-i18n="sec2n">المال والأعمال</span></h3>
-            <p data-i18n="secD2">دبي مركز مالي إقليمي تجتمع فيه البنوك وشركات التأمين والاستثمار وإدارة الثروات، ومركز دبي المالي العالمي قلب هذا النشاط. المال هو الوقود الذي يحرّك التجارة والعقار والصناعة، ونوثّق قصص مؤسساته وروّاده من داخل مكاتبهم وشركاتهم.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">03</span><span data-i18n="sec3n">السياحة والضيافة</span></h3>
-            <p data-i18n="secD3">السياحة ركيزة أساسية في تنويع اقتصاد الإمارات بعيداً عن النفط: فنادق ومعالم وفعاليات عالمية تستقبل زوّاراً من كل مكان، وقطاع يحرّك معه الطيران والتجزئة والمطاعم. نوثّق الفنادق وشركات السياحة والترفيه من داخل مواقعها أثناء عملها.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">04</span><span data-i18n="sec4n">التكنولوجيا والصناعة الذكية</span></h3>
-            <p data-i18n="secD4">تتجه الإمارات إلى اقتصاد المعرفة: خدمات حكومية رقمية، ومدن ذكية، وشركات ناشئة، وروبوتات وأتمتة تدخل المصانع والمستودعات والخدمات. نوثّق فرق التكنولوجيا وهي تبني حلولها، ونصوّر الروبوتات والأنظمة الذكية أثناء عملها الفعلي.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">05</span><span data-i18n="sec5n">الإعلام والإنتاج</span></h3>
-            <p data-i18n="secD5">الإعلام صناعة قائمة بذاتها في دبي: مدن إعلامية حرة تجمع القنوات وشركات الإنتاج والمنصات الرقمية، وسلسلة مهن كاملة من الكتابة والتصوير إلى المونتاج والنشر. هذا قطاعنا نحن — نوثّقه من الداخل كما نمارسه كل يوم.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">06</span><span data-i18n="sec6n">العقارات والتطوير العمراني</span></h3>
-            <p data-i18n="secD6">العقارات والتطوير العمراني محرّك ظاهر لنمو دبي: مشاريع سكنية وتجارية ومناطق أعمال جديدة تعيد رسم أفق المدينة، وترفع الطلب على كل ما حولها من تمويل وخدمات وصيانة. نوثّق المطوّرين وشركات الإدارة من مشاريعهم القائمة فعلاً.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">07</span><span data-i18n="sec7n">الصناعة والتصنيع</span></h3>
-            <p data-i18n="secD7">الصناعة ركيزة التنويع الاقتصادي في الإمارات: مناطق صناعية ومصانع في الأغذية ومواد البناء والألمنيوم والبلاستيك والأدوية تنتج للسوق المحلي وللتصدير. نوثّق خطوط الإنتاج من الداخل، وملّاك المصانع والمهندسين الذين يديرونها.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">08</span><span data-i18n="sec8n">الطاقة والاستدامة</span></h3>
-            <p data-i18n="secD8">من النفط والغاز إلى الشمس: الإمارات تستثمر في الطاقة النظيفة وكفاءة الاستهلاك، ومجمع محمد بن راشد آل مكتوم للطاقة الشمسية عنوان هذا التحوّل في دبي. نوثّق مشاريع الطاقة وشركات الاستدامة من مواقعها الميدانية.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">09</span><span data-i18n="sec9n">الصحة والرعاية الطبية</span></h3>
-            <p data-i18n="secD9">قطاع الصحة في الإمارات استثمار متنامٍ: مستشفيات ومدن طبية بمعايير عالمية، وسياحة علاجية تستقبل مرضى من المنطقة، وصناعات دوائية ومستلزمات طبية تنمو معها. نوثّق مؤسسات الرعاية وشركاتها من داخل منشآتها وخدماتها.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">10</span><span data-i18n="sec10n">التعليم والمعرفة</span></h3>
-            <p data-i18n="secD10">اقتصاد المعرفة يبدأ من التعليم: جامعات ومدارس دولية ومراكز تدريب تبني الكفاءات التي تحتاجها كل القطاعات الأخرى، من الهندسة إلى الطب إلى الإدارة. نوثّق مؤسسات تعليمية وشركات تدريب وتطوير من قاعاتها ومختبراتها.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">11</span><span data-i18n="sec11n">التجزئة والتسوّق</span></h3>
-            <p data-i18n="secD11">دبي وجهة تسوّق عالمية: مراكز تجارية كبرى وأسواق تقليدية عريقة وتجارة إلكترونية متنامية، وقطاع يلمس حياة كل مقيم وزائر ويوظّف أعداداً كبيرة من الناس. نوثّق المتاجر والعلامات وشركات التجزئة من داخل فروعها ومخازنها.</p>
-          </div>
-          <div class="sec-item">
-            <h3><span class="sec-no">12</span><span data-i18n="sec12n">الطيران والنقل الجوي</span></h3>
-            <p data-i18n="secD12">الطيران شريان الإمارات إلى العالم: مطارات كبرى وشركات طيران تربط القارات ببعضها، وشحن جوي يدعم التجارة والسياحة معاً ويختصر زمن وصول البضائع. نوثّق شركات الطيران والشحن وخدمات المطارات من مواقع عملها.</p>
-          </div>
-        </div>
-      </div>
-
-      
-
-      <div class="page-next">
+      <div class="sectors-wide reveal"> <div class="spec-grid sec-cards"> <div class="spec-card sec-card"><span class="sec-no">01</span><h3 class="sec-card-name" data-i18n="sec01N">التجارة والخدمات اللوجستية</h3><p class="sec-card-line" data-i18n="sec01L">تصوير عمليات الشحن، سلاسل الإمداد، والمستودعات الذكية في الموانئ والمناطق الحرة.</p></div> <div class="spec-card sec-card"><span class="sec-no">02</span><h3 class="sec-card-name" data-i18n="sec02N">المال والأعمال</h3><p class="sec-card-line" data-i18n="sec02L">توثيق المؤسسات المالية، البنوك، وشركات الاستثمار من داخل مراكزها التنفيذية.</p></div> <div class="spec-card sec-card"><span class="sec-no">03</span><h3 class="sec-card-name" data-i18n="sec03N">السياحة والضيافة</h3><p class="sec-card-line" data-i18n="sec03L">إنتاج أفلام تعريفية وتغطيات مرئية للمنتجعات، الفنادق، والمعالم السياحية في الدولة.</p></div> <div class="spec-card sec-card"><span class="sec-no">04</span><h3 class="sec-card-name" data-i18n="sec04N">التكنولوجيا والصناعة الذكية</h3><p class="sec-card-line" data-i18n="sec04L">تصوير الأنظمة الذكية، الروبوتات، ومراكز الابتكار أثناء التشغيل الفعلي.</p></div> <div class="spec-card sec-card"><span class="sec-no">05</span><h3 class="sec-card-name" data-i18n="sec05N">الإعلام والإنتاج</h3><p class="sec-card-line" data-i18n="sec05L">إنتاج المحتوى التلفزيوني، البرامج، وإدارة البث من داخل الاستوديوهات ومواقع الأحداث.</p></div> <div class="spec-card sec-card"><span class="sec-no">06</span><h3 class="sec-card-name" data-i18n="sec06N">العقارات والتطوير العمراني</h3><p class="sec-card-line" data-i18n="sec06L">توثيق مراحل البناء، المشاريع السكنية والتجارية الكبرى، والمجتمعات العمرانية.</p></div> <div class="spec-card sec-card"><span class="sec-no">07</span><h3 class="sec-card-name" data-i18n="sec07N">الصناعة والتصنيع</h3><p class="sec-card-line" data-i18n="sec07L">تصوير خطوط الإنتاج المؤتمتة، المصانع الوطنية، والعمليات الهندسية من الداخل.</p></div> <div class="spec-card sec-card"><span class="sec-no">08</span><h3 class="sec-card-name" data-i18n="sec08N">الطاقة والاستدامة</h3><p class="sec-card-line" data-i18n="sec08L">توثيق مشاريع الطاقة النظيفة، المجمعات الشمسية، ومبادرات الاستدامة الصناعية.</p></div> <div class="spec-card sec-card"><span class="sec-no">09</span><h3 class="sec-card-name" data-i18n="sec09N">الصحة والرعاية الطبية</h3><p class="sec-card-line" data-i18n="sec09L">إنتاج أفلام تعريفية للمستشفيات، المدن الطبية، والتقنيات العلاجية المتقدمة.</p></div> <div class="spec-card sec-card"><span class="sec-no">10</span><h3 class="sec-card-name" data-i18n="sec10N">التعليم والمعرفة</h3><p class="sec-card-line" data-i18n="sec10L">توثيق الجامعات، الأكاديميات المتخصصة، ومختبرات البحث والتدريب المهني.</p></div> <div class="spec-card sec-card"><span class="sec-no">11</span><h3 class="sec-card-name" data-i18n="sec11N">التجزئة والتسوّق</h3><p class="sec-card-line" data-i18n="sec11L">تصوير العلامات التجارية، المراكز الكبرى، ومنصات التجارة الحديثة ومراكز التوزيع.</p></div> <div class="spec-card sec-card"><span class="sec-no">12</span><h3 class="sec-card-name" data-i18n="sec12N">الطيران والنقل الجوي</h3><p class="sec-card-line" data-i18n="sec12L">توثيق خدمات الطيران، الشحن الجوي، والعمليات اللوجستية في المطارات.</p></div> </div> </div> <div class="cta-row proj-cta reveal"> <button class="cta-btn" type="button" data-goto="services" data-i18n="projCtaSvc">استعرض خدماتنا الإنتاجية</button> <button class="cta-btn primary" type="button" data-goto="contact" data-i18n="projCtaStart">ابدأ مشروعك في قطاعك</button> </div> <div class="page-next">
         <span class="pn-label" data-i18n="nxLabel">الصفحة التالية</span>
         <button class="pn-btn" type="button" data-goto="contact"><span data-i18n="navContact">خلف الكواليس والتواصل</span></button>
       </div>
@@ -2502,77 +2279,6 @@
           if (typeof tCaps !== "undefined" && tCaption) tCaption.textContent = tCaps[LANG()][tIdx];
         });
 
-        var sbFrame = document.getElementById("sectorFrame");
-        var sbSlides = document.querySelectorAll("#sectorFrame .sb-slide");
-        var sbDots = document.querySelectorAll("#sectorDots .sb-dot");
-        var sbCount = document.getElementById("sectorCount");
-        var sbProgress = document.getElementById("sectorProgress");
-        if (sbFrame && sbSlides.length > 1){
-          var sbIdx = 0, sbInView = false, sbHold = false, sbTimer = null;
-          var sbPad = function(n){ return (n < 10 ? "0" : "") + n; };
-          var sbShow = function(next, instant){
-            if (next === sbIdx) return;
-            var prev = sbSlides[sbIdx];
-            var curr = sbSlides[next];
-            var forward = next > sbIdx || (sbIdx === sbSlides.length - 1 && next === 0);
-            sbSlides.forEach(function(sl, k){
-              if (k !== sbIdx && k !== next) sl.classList.remove("is-on", "is-above", "is-below");
-            });
-            prev.classList.remove("is-on");
-            curr.classList.remove("is-above", "is-below");
-            if (reduced || instant){
-              prev.classList.remove("is-above", "is-below");
-              curr.classList.add("is-on");
-            } else if (forward){
-              
-              prev.classList.add("is-above");
-              curr.classList.add("is-on");
-              setTimeout(function(){ if (!prev.classList.contains("is-on")) prev.classList.remove("is-above"); }, 750);
-            } else {
-              
-              curr.classList.add("is-set");
-              curr.style.transform = "translateY(-102%)";
-              curr.style.visibility = "visible";
-              void curr.offsetWidth;
-              curr.classList.remove("is-set");
-              curr.style.transform = "";
-              curr.style.visibility = "";
-              curr.classList.add("is-on");
-              prev.classList.add("is-below");
-              setTimeout(function(){ if (!prev.classList.contains("is-on")) prev.classList.remove("is-below"); }, 750);
-            }
-            sbIdx = next;
-            if (sbProgress && !reduced){
-              sbProgress.classList.remove("is-running");
-              void sbProgress.offsetWidth;
-              if (sbInView) sbProgress.classList.add("is-running");
-            }
-            sbDots.forEach(function(d, k){ d.classList.toggle("on", k === sbIdx); });
-            if (sbCount) sbCount.textContent = sbPad(sbIdx + 1) + " / " + sbSlides.length;
-          };
-          var sbStep = function(){
-            if (!sbInView || document.hidden || sbHold) return;
-            sbShow((sbIdx + 1) % sbSlides.length, false);
-          };
-          sbDots.forEach(function(d){
-            d.addEventListener("click", function(){
-              sbShow(parseInt(d.getAttribute("data-sector"), 10), false);
-            });
-          });
-          sbFrame.addEventListener("pointerenter", function(){ sbHold = true; });
-          sbFrame.addEventListener("pointerleave", function(){ sbHold = false; });
-          if ("IntersectionObserver" in window){
-            new IntersectionObserver(function(entries){
-              sbInView = entries[0].isIntersecting;
-              if (sbProgress) sbProgress.classList.toggle("is-running", sbInView && !reduced);
-            }, { threshold: 0.15 }).observe(sbFrame);
-          } else {
-            sbInView = true;
-            if (sbProgress && !reduced) sbProgress.classList.add("is-running");
-          }
-          if (!reduced) sbTimer = setInterval(sbStep, 2000);
-        }
-
         (function(){
           var lens = document.getElementById("lensPhoto");
           var stage = document.querySelector(".lens-stage");
@@ -2776,24 +2482,23 @@
           note2: "From an article in the company's newsroom · May 2025",
           note3: "Published on the “About Us” page of the company's website",
           ctaBook: "Book your 45-minute discovery call", ctaSite: "Visit the programme's website", ctaYt: "All episodes — on YouTube",
-          s4title: "We film the UAE economy from Dubai",
+          s4title: "Documenting UAE Economic & Innovation Sectors On-Location",
           s4sub: "Based in Dubai Media City — and from there to every filming location",
-          s4p1: "Khaligena Productions is based in Dubai Media City and has worked from Dubai since 2018. From here the filming crew goes out to the studio and to company premises: our interviews with company owners and their chief executives are filmed where they actually work, as with Sheikh Saqr bin Mohammed Al Qasimi's episode, filmed in his office.",
-          s4p2: "Our guests work across sectors inside the UAE: trade and logistics services, money and business, tourism and hospitality, technology and smart industry, media and production. Each of them has a business they built at their company — and a television episode that documents it in their own voice.",
+          s4p1: "From our base in Dubai, Khaligena Productions deploys cinema-grade crews on-location across 12 vital UAE economic sectors—filming live production lines, landmark developments, logistics hubs, and technological innovations directly inside factories and executive headquarters.",
           s4p3: "Dubai Media City is a free zone specialised in media and production companies, and our headquarters is here: <span class=\"ltr\">Media City B4</span>, P.O. Box 4422, Dubai.",
-          sbH: "Sectors we have filmed in our episodes",
-          sec1n: "Trade and logistics services", sec1p: "Jebel Ali Port — Dubai",
-          sec2n: "Finance and business", sec2p: "DIFC Gate Building",
-          sec3n: "Tourism and hospitality", sec3p: "Burj Al Arab — Dubai",
-          sec4n: "Technology and smart industry", sec4p: "Museum of the Future — Dubai",
-          sec5n: "Media and production", sec5p: "Television studio",
-          sec6n: "Real estate and urban development", sec6p: "Dubai Marina towers",
-          sec7n: "Industry and manufacturing", sec7p: "Automated production line",
-          sec8n: "Energy and sustainability", sec8p: "Solar Park — Dubai",
-          sec9n: "Health and medical care", sec9p: "American Hospital — Dubai",
-          sec10n: "Education and knowledge", sec10p: "Dubai International Academic City",
-          sec11n: "Retail and shopping", sec11p: "Dubai Mall",
-          sec12n: "Aviation and air transport", sec12p: "Dubai International Airport",
+          sec01N: "Trade and logistics services", sec01L: "Filming cargo operations, supply chains, and smart warehouses in ports and free zones.",
+          sec02N: "Finance and business", sec02L: "Documenting financial institutions, banks, and investment firms from inside their executive centres.",
+          sec03N: "Tourism and hospitality", sec03L: "Producing brand films and visual coverage for resorts, hotels, and tourist landmarks across the country.",
+          sec04N: "Technology and smart industry", sec04L: "Filming smart systems, robotics, and innovation centres during live operation.",
+          sec05N: "Media and production", sec05L: "Producing television content and programmes, and managing broadcast from inside studios and event locations.",
+          sec06N: "Real estate and urban development", sec06L: "Documenting construction stages, major residential and commercial projects, and urban communities.",
+          sec07N: "Industry and manufacturing", sec07L: "Filming automated production lines, national factories, and engineering operations from the inside.",
+          sec08N: "Energy and sustainability", sec08L: "Documenting clean-energy projects, solar parks, and industrial sustainability initiatives.",
+          sec09N: "Health and medical care", sec09L: "Producing brand films for hospitals, medical cities, and advanced treatment technologies.",
+          sec10N: "Education and knowledge", sec10L: "Documenting universities, specialised academies, and research and vocational training laboratories.",
+          sec11N: "Retail and shopping", sec11L: "Filming brands, major malls, modern commerce platforms, and distribution centres.",
+          sec12N: "Aviation and air transport", sec12L: "Documenting aviation services, air cargo, and logistics operations at airports.",
+          projCtaSvc: "Explore Our Production Services", projCtaStart: "Start Your Project in Your Sector.",
           s5title: "End-to-End Production Capabilities — Concept to Broadcast Delivery",
           s5intro: "We execute television, commercial, and industrial productions with specialized crews and broadcast-grade equipment across Dubai and the UAE—delivering ready-to-air visual assets for satellite networks and digital platforms.",
           track1H: "Broadcast & Commercial Production",
@@ -2932,32 +2637,6 @@
           pressIntro: "The programme's guests republished their episodes and interviews on their official company websites, newsrooms and LinkedIn pages — these publications are documented exactly as they appear in their sources:",
           emBookH: "Book your discovery call — 45 minutes",
           emBookP: "One 45-minute discovery call is enough to present your company's story and define your episode's themes: book directly through the booking link, or write to us to request an appearance or nominate a guest, and we will confirm the details with you.",
-          secS1: "The UAE's trade gateway to the world — ports, free zones and supply chains that never stop",
-          secS2: "The money that moves business — banking, investment and finance serving every sector",
-          secS3: "A global hospitality destination — hotels, landmarks and events all year round",
-          secS4: "The knowledge economy — smart cities, digital services and robots entering every field",
-          secS5: "The story industry itself — channels, studios and production employing many professions",
-          secS6: "Cities constantly being built — development projects redrawing Dubai's skyline",
-          secS7: "Industry is a pillar of diversification — factories and industrial zones producing for the local market and export",
-          secS8: "From the sun to the grid — clean energy leading the economy's next stage",
-          secS9: "Care to world standards — hospitals, medical cities and medical tourism",
-          secS10: "Knowledge is the first investment — universities and schools building the skills of the future",
-          secS11: "A global shopping destination — major malls, traditional markets and growing e-commerce",
-          secS12: "The Emirates' wings reach the world — airports and air cargo linking the continents",
-          guideH: "The UAE economy sectors we document — and why they matter",
-          guideP: "The UAE economy does not stand on one sector: trade and ports, money, industry, energy, tourism and technology work together as a single system — the ports feed trade, money funds the projects, aviation connects the markets, and industry produces what is exported. That is why our camera has travelled across all of them; below is their twelve-sector map: why each sector matters, and what we document in it.",
-          secD1: "The UAE stands on a location linking East and West, and its ports and free zones — led by Jebel Ali Port — make it a gateway for trade, re-export and supply chains across the whole region. We document shipping, warehousing and distribution companies from inside the ports and warehouses, where goods move and the movement never stops.",
-          secD2: "Dubai is a regional financial centre where banks, insurance, investment and wealth management companies meet, and the Dubai International Financial Centre is the heart of this activity. Money is the fuel that moves trade, real estate and industry, and we document the stories of its institutions and pioneers from inside their offices and companies.",
-          secD3: "Tourism is a core pillar of diversifying the UAE economy beyond oil: hotels, landmarks and world events receiving visitors from everywhere, a sector that also moves aviation, retail and restaurants with it. We document hotels and tourism and entertainment companies from inside their sites while they work.",
-          secD4: "The UAE is heading towards a knowledge economy: digital government services, smart cities, start-ups, and robots and automation entering factories, warehouses and services. We document technology teams as they build their solutions, and film robots and smart systems while they actually work.",
-          secD5: "Media is an industry in its own right in Dubai: free media cities gathering channels, production companies and digital platforms, and a whole chain of professions from writing and filming to editing and publishing. This is our own sector — we document it from the inside, as we practise it every day.",
-          secD6: "Real estate and urban development are a visible engine of Dubai's growth: residential and commercial projects and new business districts redrawing the city's skyline, and raising demand for everything around them, from finance to services and maintenance. We document developers and management companies from their projects that actually stand.",
-          secD7: "Industry is a pillar of economic diversification in the UAE: industrial zones and factories in food, building materials, aluminium, plastics and pharmaceuticals producing for the local market and for export. We document production lines from the inside, and the factory owners and engineers who run them.",
-          secD8: "From oil and gas to the sun: the UAE invests in clean energy and consumption efficiency, and the Mohammed bin Rashid Al Maktoum Solar Park is the emblem of this shift in Dubai. We document energy projects and sustainability companies from their field sites.",
-          secD9: "The health sector in the UAE is a growing investment: hospitals and medical cities to world standards, medical tourism receiving patients from the region, and pharmaceutical and medical supplies industries growing alongside. We document care institutions and their companies from inside their facilities and services.",
-          secD10: "The knowledge economy starts with education: international universities and schools and training centres building the skills every other sector needs, from engineering to medicine to management. We document educational institutions and training and development companies from their halls and laboratories.",
-          secD11: "Dubai is a global shopping destination: major malls, long-established traditional markets and growing e-commerce, a sector that touches the life of every resident and visitor and employs large numbers of people. We document shops, brands and retail companies from inside their branches and warehouses.",
-          secD12: "Aviation is the UAE's artery to the world: major airports and airlines linking the continents, and air cargo that supports trade and tourism together and shortens the time goods take to arrive. We document airlines, cargo companies and airport services from their places of work.",
           ctKwH: "Start your project — what can we make for you?",
           ctKwP: "Write to us with the kind of production you want and its subject, and we will reply with what is needed to start it: from the idea and the writing to filming, editing and final delivery.",
           kwC1: "A television episode about your company",
