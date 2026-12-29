@@ -274,7 +274,7 @@
       ]
     }
     </script>
-    <link rel="preload" as="image" href="assets/lens.jpg" />
+    <link rel="preload" as="image" href="assets/lens.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -360,7 +360,7 @@
         background:
           radial-gradient(120% 70% at 50% -10%, var(--amber-a07), transparent 55%),
           linear-gradient(to bottom, var(--navy900-a84) 0%, var(--navy950-a89) 52%, var(--navy950-a94) 100%),
-          url("assets/dubai-night-backdrop.jpg") center 18%/cover no-repeat;
+          url("assets/dubai-night-backdrop.webp") center 18%/cover no-repeat;
       }
       ::selection{ background:var(--amber-a35); }
 
@@ -381,13 +381,13 @@
       
       .lens-stage::before{
         content:""; position:absolute; inset:0;
-        background:url("assets/lens.jpg") center 38%/cover no-repeat;
+        background:url("assets/lens.webp") center 38%/cover no-repeat;
         filter:blur(36px) brightness(.58) saturate(.95);
         transform:scale(1.15);
       }
       .lens-photo{
         position:absolute; inset:0;
-        background:url("assets/lens.jpg") center 38%/124vmin auto no-repeat;
+        background:url("assets/lens.webp") center 38%/124vmin auto no-repeat;
         transform-origin:51.5% 42%;
         filter:brightness(.9) saturate(.96) contrast(1.05);
         mix-blend-mode:lighten;
@@ -467,7 +467,7 @@
       }
       .story-photo{
         position:absolute; inset:-8% 0;
-        background:url("assets/operator.jpg") center 42%/cover no-repeat;
+        background:url("assets/operator.webp") center 42%/cover no-repeat;
         filter:brightness(1.0) saturate(1.12) sepia(.06) contrast(1.04);
         will-change:transform;
       }
@@ -536,38 +536,6 @@
       .emarati-progress.is-running i{ animation:emaratiBar 5s linear infinite; }
       @keyframes emaratiBar{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
       
-      .tale-slides{ position:absolute; inset:-8% 0; will-change:transform; }
-      .tale-slide{
-        position:absolute; inset:0;
-        opacity:0; visibility:hidden;
-        transition:opacity .6s ease, visibility 0s linear .6s;
-      }
-      .tale-slide.is-on{
-        opacity:1; visibility:visible; z-index:2;
-        transition:opacity .6s ease, visibility 0s;
-      }
-      .tale-photo{
-        position:absolute; inset:0;
-        background-position:center; background-size:cover; background-repeat:no-repeat;
-        filter:brightness(1.0) saturate(1.12) sepia(.06) contrast(1.04);
-        transform:scale(1.05);
-        transition:transform 1.9s ease-out;
-        will-change:transform;
-      }
-      .tale-slide.is-on .tale-photo{ transform:scale(1.14); }
-      .tale-caption{ transition:opacity .25s ease; }
-      .tale-caption.is-fading{ opacity:0; }
-      
-      .tale-progress{
-        position:absolute; z-index:3; bottom:0; inset-inline:0; height:2px;
-        background:var(--ivory-a10); pointer-events:none;
-      }
-      .tale-progress i{
-        display:block; height:100%; width:100%;
-        background:var(--amber); transform:scaleX(0); transform-origin:right;
-      }
-      .tale-progress.is-running i{ animation:taleBar 12s linear infinite; }
-      @keyframes taleBar{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
       .story-body{
         max-width:46rem; margin:0 auto;
         padding:2.6rem 1.6rem 3rem;
@@ -835,9 +803,6 @@
         .econ-slide{ transition:none; }
         .emarati-slide{ transition:none; }
         .emarati-progress i{ animation:none; }
-        .tale-slide{ transition:none; }
-        .tale-photo{ transition:none; }
-        .tale-progress i{ animation:none; }
         .sb-photo{ animation:none; transition:none; }
         .sb-slide{ transition:none; }
         .sb-frame .sb-line i{ animation:none; }
@@ -938,7 +903,7 @@
         background:
           linear-gradient(var(--navy950-a52), var(--navy950-a74)),
           radial-gradient(90% 60% at 50% 0%, var(--amber-a12), transparent 60%),
-          url("assets/lens.jpg") center 42%/cover no-repeat;
+          url("assets/lens.webp") center 42%/cover no-repeat;
         filter:blur(28px) brightness(.62) saturate(.95);
         animation:pressZoom 26s ease-in-out infinite alternate;
         will-change:transform;
@@ -1241,7 +1206,6 @@
       html[lang="en"] body{ font-family:"Newsreader","Noto Naskh Arabic",Georgia,serif; }
       html[lang="en"] .cover-name{ font-family:"Newsreader", Georgia, serif; }
       html[dir="ltr"] .emarati-progress i,
-      html[dir="ltr"] .tale-progress i,
       html[dir="ltr"] .sb-frame .sb-line i{ transform-origin:left; }
 
 
@@ -1414,7 +1378,21 @@
         border-bottom:1px solid transparent; transition:color .3s ease, border-color .3s ease;
       }
       .gf-links a:hover{ color:var(--amber); border-color:var(--amber-soft); }
-    </style>
+    
+      /* ===== Visual upgrade preview (2026-12-29): Projects card media frames, About cinematic band, craft grid ===== */
+      .sec-card-media{ margin:-1.05rem -1.2rem 1rem; aspect-ratio:16/9; overflow:hidden; border-radius:.5rem .5rem 0 0; }
+      .sec-card-media img{ width:100%; height:100%; object-fit:cover; display:block; }
+      .story-photo-band{ aspect-ratio:16/9; height:auto; min-height:0; max-height:460px; }
+      .craft-grid{ display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+      .craft-grid-wrap{ max-width:46rem; margin:0 auto; padding:.6rem 1.6rem 0; }
+      .craft-cell{ position:relative; margin:0; aspect-ratio:16/9; overflow:hidden; border-radius:.5rem; background:rgba(212,163,89,.05); }
+      .craft-cell img{ width:100%; height:100%; object-fit:cover; display:block; }
+      .craft-cell figcaption{ position:absolute; bottom:0; inset-inline:0; padding:1.6rem .9rem .55rem; background:linear-gradient(to top, rgba(4,10,20,.86), rgba(4,10,20,0)); color:var(--ivory); font-size:.86rem; font-weight:300; }
+      @media (max-width:640px){
+        .story-photo-band{ max-height:none; }
+        .craft-grid{ grid-template-columns:1fr; }
+      }
+</style>
   </head>
   <body data-active-page="home">
 
@@ -1563,17 +1541,9 @@
     <section class="scene page" id="scene5" data-page="services" aria-label="صفحة خدماتنا" data-i18n-aria="sec5">
       <div class="scene-photo-band">
         <p class="scene-tag" data-i18n="tag5">خدماتنا</p>
-        <div class="tale-slides" id="taleSlides" role="group" aria-label="قصة يوم تصوير في ستّ صور وثائقية حقيقية تتبدّل كل صورة بعد ثانيتين بترتيب العمل نفسه: ذراع الصوت فوق موقع التصوير في ضوء ذهبي، ثم الكاميرا على سكّة الدولّي ويد على عجلة التركيز، ثم العدسة تُركَّب وتُعايَر، ثم أرضية الاستوديو كاملة في إطار واسع، ثم طاولة الصوت ومنزلقاتها، وتُختم بغرفة تدرّج الألوان" data-i18n-aria="taleGroup">
-          <div class="tale-slide is-on"><div class="tale-photo" style="background-image:url('assets/craft-01-boom.jpg')" role="img" aria-label="مشغّل صوت يحمل ذراع الميكروفون فوق موقع تصوير يغمره ضوء ذهبي وضباب خفيف، ومصابيح استوديو وشاشة مراقبة قديمة خلفه" data-i18n-aria="taleAlt1"></div></div>
-          <div class="tale-slide"><div class="tale-photo" data-bg="assets/craft-02-dolly.jpg" role="img" aria-label="صورة وثائقية بالأبيض والأسود: مساعد كاميرا منحنياً عند كاميرا سينمائية على عربة دولّي فوق سكّتها، يده على عجلة التركيز، وعلامات مرسومة على أرض الاستوديو وفريق التصوير خلفه" data-i18n-aria="taleAlt2"></div></div>
-          <div class="tale-slide"><div class="tale-photo" data-bg="assets/craft-03-lens.jpg" role="img" aria-label="لقطة قريبة لعدسة سينمائية 50 مم مركّبة على جسم الكاميرا، تظهر عليها أرقام المسافة وحلقة التركيز المسنّنة" data-i18n-aria="taleAlt3"></div></div>
-          <div class="tale-slide"><div class="tale-photo" data-bg="assets/craft-04-floor.jpg" role="img" aria-label="صورة وثائقية بالأبيض والأسود لأرضية استوديو كاملة: ذراع كاميرا طويلة ومصابيح معلّقة وفريق يعمل حول الشاشات والكابلات" data-i18n-aria="taleAlt4"></div></div>
-          <div class="tale-slide"><div class="tale-photo" data-bg="assets/craft-05-sound.jpg" role="img" aria-label="لقطة قريبة لمنزلقات طاولة مزج صوت احترافية مصطفّة في صفّ واحد وبقية أزرار الطاولة ضبابية خلفها" data-i18n-aria="taleAlt5"></div></div>
-          <div class="tale-slide"><div class="tale-photo" data-bg="assets/craft-06-grade.jpg" role="img" aria-label="غرفة تدرّج ألوان احترافية خالية: لوحة تحكّم مضيئة الأزرار وشاشات تعرض لقطة متوهّجة بالكهرمان" data-i18n-aria="taleAlt6"></div></div>
-        </div>
+        <div class="scene-photo" data-bg="assets/craft-01-boom.webp" role="img" aria-label="مشغّل صوت يحمل ذراع الميكروفون فوق موقع تصوير يغمره ضوء ذهبي وضباب خفيف، ومصابيح استوديو وشاشة مراقبة قديمة خلفه" data-i18n-aria="taleAlt1"></div>
         <div class="scene-photo-shade"></div>
-        <p class="scene-photo-caption tale-caption" id="taleCaption">من أرض الاستوديو — ذراع الصوت فوق المشهد والضوء يملأ المكان</p>
-        <div class="tale-progress" id="taleProgress" aria-hidden="true"><i></i></div>
+        <p class="scene-photo-caption" data-i18n="taleCap1">من أرض الاستوديو — ذراع الصوت فوق المشهد والضوء يملأ المكان</p>
       </div>
 
       <div class="scene-body">
@@ -1920,18 +1890,18 @@
       <div class="econ-band">
         <p class="scene-tag" data-i18n="tag4">مشاريعنا</p>
         <div class="econ-slides" id="econSlides" role="group" aria-label="قطاعات سينمائية — اثنتا عشرة صورة حقيقية لا تتكرر في الصفحة، تتبدّل داخل إطار واحد من فوق إلى تحت كل ثانيتين" data-i18n-aria="econGroup">
-          <div class="econ-slide is-on"><div class="econ-photo" style="background-image:url('assets/econ-road-skyline.jpg')" role="img" aria-label="طريق الشيخ زايد في دبي من الجو — يمتد من فوق إلى تحت بين برجي الإمارات ومتحف المستقبل نحو برج خليفة في الأفق" data-i18n-aria="econAlt1"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-port.jpg" role="img" aria-label="ميناء جبل علي في دبي عند الغروب من الجو — رافعات زرقاء وسفن حاويات على الأرصفة وصفوف الحاويات تمتد إلى البحر وأفق دبي مارينا خلفها" data-i18n-aria="econAlt2"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-metro.jpg" role="img" aria-label="قطار مترو دبي بلا سائق مقبل على جسره العلوي وأبراج الأعمال خلفه وتقاطعات الطرق بجانبه" data-i18n-aria="econAlt3"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-warehouse.jpg" role="img" aria-label="روبوتات مستودع ذكية زرقاء وبيضاء تتحرك في ممر بين رفوف التخزين داخل منشأة لوجستية حديثة" data-i18n-aria="econAlt4"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-bay.jpg" role="img" aria-label="الخليج التجاري في دبي عند الغسق — أبراج حول قناة دبي المائية وبرج خليفة خلفها تنعكس أضواؤها على الماء" data-i18n-aria="econAlt5"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-difc.jpg" role="img" aria-label="بوابة مركز دبي المالي العالمي ليلاً — المبنى القوسي الحجري مضيئاً تحيط به أبراج المكاتب الزجاجية المضيئة" data-i18n-aria="econAlt6"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-tech.jpg" role="img" aria-label="مدينة دبي للإنترنت من الجو عند الغروب — مكاتب شركات التكنولوجيا حول البحيرة والطريق السريع يمر بجانبها" data-i18n-aria="econAlt7"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-data.jpg" role="img" aria-label="ممر مركز بيانات مضيء بالأزرق — صفوف خوادم مضيئة على الجانبين ومهندسة تتفقدها في عمق الممر" data-i18n-aria="econAlt8"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-south.jpg" role="img" aria-label="منشأة لوجستية في دبي الجنوب من الجو — مستودع حديث سقفه ألواح شمسية وشاحنات عند أرصفة التحميل وطريق الخدمة بجانبه" data-i18n-aria="econAlt9"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-solar.jpg" role="img" aria-label="مجمع محمد بن راشد آل مكتوم للطاقة الشمسية في دبي من الجو — صفوف الألواح الشمسية تمتد على جانبي طريق مستقيم إلى الأفق" data-i18n-aria="econAlt10"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-ecommerce.jpg" role="img" aria-label="منشآت التجارة الإلكترونية واللوجستيات في دبي الجنوب من الجو — مستودعات تحيط بها شبكة طرق واسعة" data-i18n-aria="econAlt11"></div></div>
-          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-palm.jpg" role="img" aria-label="فندق أتلانتس النخلة في دبي عند الغسق — مضيئاً بالذهبي على جزيرته وجسر مضيء بأعمدة بنفسجية يعبر الماء أمامه" data-i18n-aria="econAlt12"></div></div>
+          <div class="econ-slide is-on"><div class="econ-photo" style="background-image:url('assets/econ-road-skyline.webp')" role="img" aria-label="طريق الشيخ زايد في دبي من الجو — يمتد من فوق إلى تحت بين برجي الإمارات ومتحف المستقبل نحو برج خليفة في الأفق" data-i18n-aria="econAlt1"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-port.webp" role="img" aria-label="ميناء جبل علي في دبي عند الغروب من الجو — رافعات زرقاء وسفن حاويات على الأرصفة وصفوف الحاويات تمتد إلى البحر وأفق دبي مارينا خلفها" data-i18n-aria="econAlt2"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-metro.webp" role="img" aria-label="قطار مترو دبي بلا سائق مقبل على جسره العلوي وأبراج الأعمال خلفه وتقاطعات الطرق بجانبه" data-i18n-aria="econAlt3"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-warehouse.webp" role="img" aria-label="روبوتات مستودع ذكية زرقاء وبيضاء تتحرك في ممر بين رفوف التخزين داخل منشأة لوجستية حديثة" data-i18n-aria="econAlt4"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-bay.webp" role="img" aria-label="الخليج التجاري في دبي عند الغسق — أبراج حول قناة دبي المائية وبرج خليفة خلفها تنعكس أضواؤها على الماء" data-i18n-aria="econAlt5"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-difc.webp" role="img" aria-label="بوابة مركز دبي المالي العالمي ليلاً — المبنى القوسي الحجري مضيئاً تحيط به أبراج المكاتب الزجاجية المضيئة" data-i18n-aria="econAlt6"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-tech.webp" role="img" aria-label="مدينة دبي للإنترنت من الجو عند الغروب — مكاتب شركات التكنولوجيا حول البحيرة والطريق السريع يمر بجانبها" data-i18n-aria="econAlt7"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-data.webp" role="img" aria-label="ممر مركز بيانات مضيء بالأزرق — صفوف خوادم مضيئة على الجانبين ومهندسة تتفقدها في عمق الممر" data-i18n-aria="econAlt8"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-south.webp" role="img" aria-label="منشأة لوجستية في دبي الجنوب من الجو — مستودع حديث سقفه ألواح شمسية وشاحنات عند أرصفة التحميل وطريق الخدمة بجانبه" data-i18n-aria="econAlt9"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-solar.webp" role="img" aria-label="مجمع محمد بن راشد آل مكتوم للطاقة الشمسية في دبي من الجو — صفوف الألواح الشمسية تمتد على جانبي طريق مستقيم إلى الأفق" data-i18n-aria="econAlt10"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-road-ecommerce.webp" role="img" aria-label="منشآت التجارة الإلكترونية واللوجستيات في دبي الجنوب من الجو — مستودعات تحيط بها شبكة طرق واسعة" data-i18n-aria="econAlt11"></div></div>
+          <div class="econ-slide"><div class="econ-photo" data-bg="assets/econ-cine-palm.webp" role="img" aria-label="فندق أتلانتس النخلة في دبي عند الغسق — مضيئاً بالذهبي على جزيرته وجسر مضيء بأعمدة بنفسجية يعبر الماء أمامه" data-i18n-aria="econAlt12"></div></div>
         </div>
         <div class="scene-photo-shade"></div>
         <p class="scene-photo-caption econ-caption" id="econCaption">العمران والأعمال — طريق الشيخ زايد بين برجي الإمارات ومتحف المستقبل</p>
@@ -1954,7 +1924,7 @@
       </div>
 
       <h3 class="block-h reveal" data-i18n="secGridH">خريطة القطاعات التي نصوّرها في الإمارات</h3>
-      <div class="sectors-wide reveal"> <div class="spec-grid sec-cards"> <div class="spec-card sec-card"><span class="sec-no">01</span><h3 class="sec-card-name" data-i18n="sec01N">التجارة والخدمات اللوجستية</h3><p class="sec-card-line" data-i18n="sec01L">تصوير عمليات الشحن، سلاسل الإمداد، والمستودعات الذكية في الموانئ والمناطق الحرة.</p></div> <div class="spec-card sec-card"><span class="sec-no">02</span><h3 class="sec-card-name" data-i18n="sec02N">المال والأعمال</h3><p class="sec-card-line" data-i18n="sec02L">توثيق المؤسسات المالية، البنوك، وشركات الاستثمار من داخل مراكزها التنفيذية.</p></div> <div class="spec-card sec-card"><span class="sec-no">03</span><h3 class="sec-card-name" data-i18n="sec03N">السياحة والضيافة</h3><p class="sec-card-line" data-i18n="sec03L">إنتاج أفلام تعريفية وتغطيات مرئية للمنتجعات، الفنادق، والمعالم السياحية في الدولة.</p></div> <div class="spec-card sec-card"><span class="sec-no">04</span><h3 class="sec-card-name" data-i18n="sec04N">التكنولوجيا والصناعة الذكية</h3><p class="sec-card-line" data-i18n="sec04L">تصوير الأنظمة الذكية، الروبوتات، ومراكز الابتكار أثناء التشغيل الفعلي.</p></div> <div class="spec-card sec-card"><span class="sec-no">05</span><h3 class="sec-card-name" data-i18n="sec05N">الإعلام والإنتاج</h3><p class="sec-card-line" data-i18n="sec05L">إنتاج المحتوى التلفزيوني، البرامج، وإدارة البث من داخل الاستوديوهات ومواقع الأحداث.</p></div> <div class="spec-card sec-card"><span class="sec-no">06</span><h3 class="sec-card-name" data-i18n="sec06N">العقارات والتطوير العمراني</h3><p class="sec-card-line" data-i18n="sec06L">توثيق مراحل البناء، المشاريع السكنية والتجارية الكبرى، والمجتمعات العمرانية.</p></div> <div class="spec-card sec-card"><span class="sec-no">07</span><h3 class="sec-card-name" data-i18n="sec07N">الصناعة والتصنيع</h3><p class="sec-card-line" data-i18n="sec07L">تصوير خطوط الإنتاج المؤتمتة، المصانع الوطنية، والعمليات الهندسية من الداخل.</p></div> <div class="spec-card sec-card"><span class="sec-no">08</span><h3 class="sec-card-name" data-i18n="sec08N">الطاقة والاستدامة</h3><p class="sec-card-line" data-i18n="sec08L">توثيق مشاريع الطاقة النظيفة، المجمعات الشمسية، ومبادرات الاستدامة الصناعية.</p></div> <div class="spec-card sec-card"><span class="sec-no">09</span><h3 class="sec-card-name" data-i18n="sec09N">الصحة والرعاية الطبية</h3><p class="sec-card-line" data-i18n="sec09L">إنتاج أفلام تعريفية للمستشفيات، المدن الطبية، والتقنيات العلاجية المتقدمة.</p></div> <div class="spec-card sec-card"><span class="sec-no">10</span><h3 class="sec-card-name" data-i18n="sec10N">التعليم والمعرفة</h3><p class="sec-card-line" data-i18n="sec10L">توثيق الجامعات، الأكاديميات المتخصصة، ومختبرات البحث والتدريب المهني.</p></div> <div class="spec-card sec-card"><span class="sec-no">11</span><h3 class="sec-card-name" data-i18n="sec11N">التجزئة والتسوّق</h3><p class="sec-card-line" data-i18n="sec11L">تصوير العلامات التجارية، المراكز الكبرى، ومنصات التجارة الحديثة ومراكز التوزيع.</p></div> <div class="spec-card sec-card"><span class="sec-no">12</span><h3 class="sec-card-name" data-i18n="sec12N">الطيران والنقل الجوي</h3><p class="sec-card-line" data-i18n="sec12L">توثيق خدمات الطيران، الشحن الجوي، والعمليات اللوجستية في المطارات.</p></div> </div> </div> <div class="cta-row proj-cta reveal"> <button class="cta-btn" type="button" data-goto="services" data-i18n="projCtaSvc">استعرض خدماتنا الإنتاجية</button> <button class="cta-btn primary" type="button" data-goto="contact" data-i18n="projCtaStart">ابدأ مشروعك في قطاعك</button> </div> <div class="page-next">
+      <div class="sectors-wide reveal"> <div class="spec-grid sec-cards"> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-logistics.webp" width="900" height="472" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">01</span><h3 class="sec-card-name" data-i18n="sec01N">التجارة والخدمات اللوجستية</h3><p class="sec-card-line" data-i18n="sec01L">تصوير عمليات الشحن، سلاسل الإمداد، والمستودعات الذكية في الموانئ والمناطق الحرة.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-finance.webp" width="900" height="369" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">02</span><h3 class="sec-card-name" data-i18n="sec02N">المال والأعمال</h3><p class="sec-card-line" data-i18n="sec02L">توثيق المؤسسات المالية، البنوك، وشركات الاستثمار من داخل مراكزها التنفيذية.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-tourism.webp" width="900" height="468" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">03</span><h3 class="sec-card-name" data-i18n="sec03N">السياحة والضيافة</h3><p class="sec-card-line" data-i18n="sec03L">إنتاج أفلام تعريفية وتغطيات مرئية للمنتجعات، الفنادق، والمعالم السياحية في الدولة.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-tech.webp" width="900" height="522" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">04</span><h3 class="sec-card-name" data-i18n="sec04N">التكنولوجيا والصناعة الذكية</h3><p class="sec-card-line" data-i18n="sec04L">تصوير الأنظمة الذكية، الروبوتات، ومراكز الابتكار أثناء التشغيل الفعلي.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-media.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">05</span><h3 class="sec-card-name" data-i18n="sec05N">الإعلام والإنتاج</h3><p class="sec-card-line" data-i18n="sec05L">إنتاج المحتوى التلفزيوني، البرامج، وإدارة البث من داخل الاستوديوهات ومواقع الأحداث.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/econ-realestate.webp" width="900" height="506" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">06</span><h3 class="sec-card-name" data-i18n="sec06N">العقارات والتطوير العمراني</h3><p class="sec-card-line" data-i18n="sec06L">توثيق مراحل البناء، المشاريع السكنية والتجارية الكبرى، والمجتمعات العمرانية.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/econ-factory.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">07</span><h3 class="sec-card-name" data-i18n="sec07N">الصناعة والتصنيع</h3><p class="sec-card-line" data-i18n="sec07L">تصوير خطوط الإنتاج المؤتمتة، المصانع الوطنية، والعمليات الهندسية من الداخل.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-energy.webp" width="900" height="506" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">08</span><h3 class="sec-card-name" data-i18n="sec08N">الطاقة والاستدامة</h3><p class="sec-card-line" data-i18n="sec08L">توثيق مشاريع الطاقة النظيفة، المجمعات الشمسية، ومبادرات الاستدامة الصناعية.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-health.webp" width="900" height="506" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">09</span><h3 class="sec-card-name" data-i18n="sec09N">الصحة والرعاية الطبية</h3><p class="sec-card-line" data-i18n="sec09L">إنتاج أفلام تعريفية للمستشفيات، المدن الطبية، والتقنيات العلاجية المتقدمة.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-education.webp" width="900" height="502" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">10</span><h3 class="sec-card-name" data-i18n="sec10N">التعليم والمعرفة</h3><p class="sec-card-line" data-i18n="sec10L">توثيق الجامعات، الأكاديميات المتخصصة، ومختبرات البحث والتدريب المهني.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-retail.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">11</span><h3 class="sec-card-name" data-i18n="sec11N">التجزئة والتسوّق</h3><p class="sec-card-line" data-i18n="sec11L">تصوير العلامات التجارية، المراكز الكبرى، ومنصات التجارة الحديثة ومراكز التوزيع.</p></div> <div class="spec-card sec-card"><figure class="sec-card-media"><img src="assets/sector-aviation.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></figure><span class="sec-no">12</span><h3 class="sec-card-name" data-i18n="sec12N">الطيران والنقل الجوي</h3><p class="sec-card-line" data-i18n="sec12L">توثيق خدمات الطيران، الشحن الجوي، والعمليات اللوجستية في المطارات.</p></div> </div> </div> <div class="cta-row proj-cta reveal"> <button class="cta-btn" type="button" data-goto="services" data-i18n="projCtaSvc">استعرض خدماتنا الإنتاجية</button> <button class="cta-btn primary" type="button" data-goto="contact" data-i18n="projCtaStart">ابدأ مشروعك في قطاعك</button> </div> <div class="page-next">
         <span class="pn-label" data-i18n="nxLabel">الصفحة التالية</span>
         <button class="pn-btn" type="button" data-goto="contact"><span data-i18n="navContact">خلف الكواليس والتواصل</span></button>
       </div>
@@ -1965,7 +1935,7 @@
     <section class="scene page" id="scene6" data-page="contact" aria-label="صفحة خلف الكواليس والتواصل" data-i18n-aria="sec6">
       <div class="scene-photo-band contact-band">
         <p class="scene-tag" data-i18n="tag6">خلف الكواليس والتواصل</p>
-        <div class="scene-photo" id="contactPhoto" data-bg="assets/craft-06-grade.jpg" role="img" aria-label="غرفة تدرّج ألوان احترافية: لوحة تحكّم مضيئة الأزرار وشاشات تعرض لقطة متوهّجة بالكهرمان" data-i18n-aria="contactAlt"></div>
+        <div class="scene-photo" id="contactPhoto" data-bg="assets/craft-06-grade.webp" role="img" aria-label="غرفة تدرّج ألوان احترافية: لوحة تحكّم مضيئة الأزرار وشاشات تعرض لقطة متوهّجة بالكهرمان" data-i18n-aria="contactAlt"></div>
         <div class="scene-photo-shade"></div>
         <p class="scene-photo-caption" data-i18n="s6cap">في غرفة التدرّج — المحطة الأخيرة قبل التسليم</p>
       </div>
@@ -2015,7 +1985,36 @@
       </div>
 
 
-            <div class="kw-block reveal">
+      <div class="craft-grid-wrap">
+        <div class="craft-grid" role="group" aria-label="قصة يوم تصوير في ستّ صور وثائقية حقيقية تتبدّل كل صورة بعد ثانيتين بترتيب العمل نفسه: ذراع الصوت فوق موقع التصوير في ضوء ذهبي، ثم الكاميرا على سكّة الدولّي ويد على عجلة التركيز، ثم العدسة تُركَّب وتُعايَر، ثم أرضية الاستوديو كاملة في إطار واسع، ثم طاولة الصوت ومنزلقاتها، وتُختم بغرفة تدرّج الألوان" data-i18n-aria="taleGroup">
+          <figure class="craft-cell">
+            <img src="assets/craft-01-boom.webp" width="900" height="600" alt="مشغّل صوت يحمل ذراع الميكروفون فوق موقع تصوير يغمره ضوء ذهبي وضباب خفيف، ومصابيح استوديو وشاشة مراقبة قديمة خلفه" data-i18n-aria="taleAlt1" loading="lazy" decoding="async">
+            <figcaption data-i18n="taleCap1">من أرض الاستوديو — ذراع الصوت فوق المشهد والضوء يملأ المكان</figcaption>
+          </figure>
+          <figure class="craft-cell">
+            <img src="assets/craft-02-dolly.webp" width="900" height="604" alt="صورة وثائقية بالأبيض والأسود: مساعد كاميرا منحنياً عند كاميرا سينمائية على عربة دولّي فوق سكّتها، يده على عجلة التركيز، وعلامات مرسومة على أرض الاستوديو وفريق التصوير خلفه" data-i18n-aria="taleAlt2" loading="lazy" decoding="async">
+            <figcaption data-i18n="taleCap2">الكاميرا على سكّتها — يدٌ على عجلة التركيز وعلامات الأرض تدلّ الطريق</figcaption>
+          </figure>
+          <figure class="craft-cell">
+            <img src="assets/craft-03-lens.webp" width="900" height="600" alt="لقطة قريبة لعدسة سينمائية 50 مم مركّبة على جسم الكاميرا، تظهر عليها أرقام المسافة وحلقة التركيز المسنّنة" data-i18n-aria="taleAlt3" loading="lazy" decoding="async">
+            <figcaption data-i18n="taleCap3">العدسة أولاً — تُركَّب وتُعايَر قبل أي لقطة</figcaption>
+          </figure>
+          <figure class="craft-cell">
+            <img src="assets/craft-04-floor.webp" width="900" height="465" alt="صورة وثائقية بالأبيض والأسود لأرضية استوديو كاملة: ذراع كاميرا طويلة ومصابيح معلّقة وفريق يعمل حول الشاشات والكابلات" data-i18n-aria="taleAlt4" loading="lazy" decoding="async">
+            <figcaption data-i18n="taleCap4">أرضية كاملة — ذراع وإضاءة وفريق في إطار واحد</figcaption>
+          </figure>
+          <figure class="craft-cell">
+            <img src="assets/craft-05-sound.webp" width="900" height="600" alt="لقطة قريبة لمنزلقات طاولة مزج صوت احترافية مصطفّة في صفّ واحد وبقية أزرار الطاولة ضبابية خلفها" data-i18n-aria="taleAlt5" loading="lazy" decoding="async">
+            <figcaption data-i18n="taleCap5">الصوت يُضبط — كل قناة على مسارها</figcaption>
+          </figure>
+          <figure class="craft-cell">
+            <img src="assets/craft-06-grade.webp" width="900" height="600" alt="غرفة تدرّج ألوان احترافية خالية: لوحة تحكّم مضيئة الأزرار وشاشات تعرض لقطة متوهّجة بالكهرمان" data-i18n-aria="taleAlt6" loading="lazy" decoding="async">
+            <figcaption data-i18n="taleCap6">آخر محطة — في غرفة التدرّج تأخذ الصورة لونها النهائي</figcaption>
+          </figure>
+        </div>
+      </div>
+
+                        <div class="kw-block reveal">
         <h2 class="kw-h" data-i18n="ctKwH">ابدأ مشروعك — ماذا يمكننا أن نصنع لك؟</h2>
         <p class="kw-p" data-i18n="ctKwP">حدّد نطاق مشروعك المرئي وتواصل معنا مباشرة — يتولّى فريقنا التنفيذي التخطيط، التصوير، المونتاج، والتسليم النهائي.</p>
         <div class="kw-row">
@@ -2234,67 +2233,10 @@
           setInterval(dStep, 2000);
         }
 
-        var tSlides = document.querySelectorAll("#taleSlides .tale-slide");
-        var tCaption = document.getElementById("taleCaption");
-        var tProgress = document.getElementById("taleProgress");
-        if (tSlides.length > 1 && tCaption && !reduced){
-          var tCaps = {
-            ar: [
-            "من أرض الاستوديو — ذراع الصوت فوق المشهد والضوء يملأ المكان",
-            "الكاميرا على سكّتها — يدٌ على عجلة التركيز وعلامات الأرض تدلّ الطريق",
-            "العدسة أولاً — تُركَّب وتُعايَر قبل أي لقطة",
-            "أرضية كاملة — ذراع وإضاءة وفريق في إطار واحد",
-            "الصوت يُضبط — كل قناة على مسارها",
-            "آخر محطة — في غرفة التدرّج تأخذ الصورة لونها النهائي"
-            ],
-            en: [
-            "From the studio floor — the sound boom over the scene and light filling the space",
-            "The camera on its track — a hand on the focus wheel and floor marks showing the way",
-            "The lens first — fitted and calibrated before any shot",
-            "A full floor — crane, lighting and crew in a single frame",
-            "The sound is set — every channel on its path",
-            "The last stop — in the grading room the picture takes its final colour"
-            ]
-          };
-          var tIdx = 0, tInView = false;
-          var tStep = function(){
-            if (!tInView || document.hidden) return;
-            tSlides[tIdx].classList.remove("is-on");
-            tIdx = (tIdx + 1) % tSlides.length;
-            tSlides[tIdx].classList.add("is-on");
-            if (tIdx === 0 && tProgress){
-              tProgress.classList.remove("is-running");
-              void tProgress.offsetWidth;
-              tProgress.classList.add("is-running");
-            }
-            tCaption.classList.add("is-fading");
-            setTimeout(function(){
-              tCaption.textContent = tCaps[LANG()][tIdx];
-              tCaption.classList.remove("is-fading");
-            }, 250);
-          };
-          if ("IntersectionObserver" in window){
-            new IntersectionObserver(function(entries){
-              var wasInView = tInView;
-              tInView = entries[0].isIntersecting;
-              if (tProgress){
-                if (tInView && !wasInView){
-                  tProgress.classList.remove("is-running");
-                  void tProgress.offsetWidth;
-                  tProgress.classList.add("is-running");
-                } else if (!tInView){
-                  tProgress.classList.remove("is-running");
-                }
-              }
-            }, { threshold: 0.15 }).observe(document.querySelector("#scene5 .scene-photo-band"));
-          } else { tInView = true; if (tProgress) tProgress.classList.add("is-running"); }
-          setInterval(tStep, 2000);
-        }
 
         document.addEventListener("langchange", function(){
           if (typeof eCaps !== "undefined" && eCaption) eCaption.textContent = eCaps[LANG()][eIdx];
           if (typeof dCaps !== "undefined" && dCaption) dCaption.textContent = dCaps[LANG()][dIdx];
-          if (typeof tCaps !== "undefined" && tCaption) tCaption.textContent = tCaps[LANG()][tIdx];
         });
 
         (function(){
@@ -2401,11 +2343,6 @@
             scrollTrigger: { trigger: ".econ-band", start: "top bottom", end: "bottom top", scrub: 1.6 }
           });
 
-          gsap.fromTo("#taleSlides", { yPercent: -6 }, {
-            yPercent: 6, ease: "sine.inOut",
-            scrollTrigger: { trigger: "#scene5 .scene-photo-band", start: "top bottom", end: "bottom top", scrub: 1.6 }
-          });
-
           gsap.fromTo("#contactPhoto", { yPercent: -6 }, {
             yPercent: 6, ease: "sine.inOut",
             scrollTrigger: { trigger: ".contact-band", start: "top bottom", end: "bottom top", scrub: 1.6 }
@@ -2451,6 +2388,12 @@
       (function(){
         "use strict";
         var EN = {
+          taleCap1: "From the studio floor — the sound boom over the scene and light filling the space",
+          taleCap2: "The camera on its track — a hand on the focus wheel and floor marks showing the way",
+          taleCap3: "The lens first — fitted and calibrated before any shot",
+          taleCap4: "A full floor — crane, lighting and crew in a single frame",
+          taleCap5: "The sound is set — every channel on its path",
+          taleCap6: "The last stop — in the grading room the picture takes its final colour",
           tag1: "Home", tag2: "About Us", tag3: "Emarati", tag4: "Our Projects", tag5: "Services", tag6: "Behind the Scenes & Contact",
           navHome: "Home", navAbout: "About Us", navServices: "Services", navEmarati: "Emarati", navProjects: "Our Projects", navContact: "Behind the Scenes & Contact",
           menuBtn: "Menu", startProject: "Start a Project", nxLabel: "Next page", nxBack: "Back to",
