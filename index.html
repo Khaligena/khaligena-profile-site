@@ -813,6 +813,13 @@
       }
       .tv-close span{ font-size:1.2rem; line-height:1; }
       .tv-close:hover{ background:var(--amber-a12); }
+      /* Phone: stack the player bar — full guest name on its own line,
+         never clipped, with the back button on its own row beneath it. */
+      @media (max-width:640px){
+        .tv-player-bar{ flex-direction:column; align-items:stretch; gap:.5rem; }
+        .tv-now{ white-space:normal; overflow:visible; text-overflow:clip; }
+        .tv-close{ align-self:flex-start; }
+      }
       @media (prefers-reduced-motion: reduce){
         .tv-roll{ animation:none; }
         .story-roll{ animation:none; }
