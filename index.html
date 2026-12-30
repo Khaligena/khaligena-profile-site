@@ -1575,7 +1575,19 @@
         #scene1 .spec-grid{ margin-top:.7rem; }
       }
 </style>
-  </head>
+  
+    <style>
+      /* ===== Footer nav + bar masking (2026-12-30, Isaac-ordered; additions only) ===== */
+      .gf-links button{
+        font:inherit; background:none; border:none; border-bottom:1px solid transparent;
+        padding:0; cursor:pointer; text-align:start;
+        color:var(--ivory-dim); font-size:.95rem;
+        transition:color .3s ease, border-color .3s ease;
+      }
+      .gf-links button:hover{ color:var(--amber); border-color:var(--amber-soft); }
+      .site-bar{ -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+    </style>
+</head>
   <body data-active-page="home">
 
     <button class="lang-toggle" id="langToggle" type="button" aria-label="التبديل إلى العربية">العربية</button>
@@ -2259,6 +2271,8 @@
         </div>
       </aside>
       <nav class="gf-links">
+        <button type="button" data-goto="home" data-i18n="navHome">الرئيسية</button>
+        <button type="button" data-goto="services" data-i18n="gfOurServices">الخدمات التي نقدمها</button>
         <a href="https://emaratiprogram.com" target="_blank" rel="noopener"><span class="num">emaratiprogram.com</span></a>
         <a href="https://calendly.com/tv-interview-emarati-program/45min" target="_blank" rel="noopener" data-i18n="ctaBook">احجز لقاءك التعريفي (45 دقيقة)</a>
         <a href="https://www.instagram.com/khalijenaproductions" target="_blank" rel="noopener"><span class="ltr">@khalijenaproductions</span></a>
@@ -2589,7 +2603,7 @@
           taleCap5: "The sound is set — every channel on its path",
           taleCap6: "The last stop — in the grading room the picture takes its final colour",
           tag1: "Home", tag2: "About Us", tag3: "Emarati", tag4: "Our Projects", tag5: "Services", tag6: "Behind the Scenes & Contact",
-          navHome: "Home", navAbout: "About Us", navServices: "Services", navEmarati: "Emarati", navProjects: "Our Projects", navContact: "Behind the Scenes & Contact",
+          navHome: "Home", navAbout: "About Us", navServices: "Services", gfOurServices: "Our Services", navEmarati: "Emarati", navProjects: "Our Projects", navContact: "Behind the Scenes & Contact",
           menuBtn: "Menu", startProject: "Start a Project", nxLabel: "Next page", nxBack: "Back to",
           subAbout: "About the programme", subWhat: "What the programme offers", subHow: "How an episode is made", subEps: "Episodes", subPub: "Publications", subPress: "Published about us", subTesti: "Testimonials", subBook: "Book your discovery call",
           coverName: "Khaligena Productions",
